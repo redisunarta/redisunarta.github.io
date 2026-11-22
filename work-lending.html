@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayLater profitability, from acquisition to credit loss — Redi Sunarta</title>
+<meta name="description" content="One profit model for every lending channel and cohort: credit loss is the biggest cost, cohorts lose money in year one, payback by channel.">
+<link rel="canonical" href="https://timurletter.com/work-lending.html">
+
+<meta property="og:site_name" content="Redi Sunarta">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timurletter.com/work-lending.html">
+<meta property="og:title" content="Built the profit model for PayLater, from acquisition to credit loss">
+<meta property="og:description" content="Credit loss is the biggest cost, and every cohort loses money in its first year.">
+<meta property="og:image" content="https://timurletter.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Built the profit model for PayLater, from acquisition to credit loss">
+<meta name="twitter:description" content="Credit loss is the biggest cost, and every cohort loses money in its first year.">
+<meta name="twitter:image" content="https://timurletter.com/assets/og.png">
+
+<link rel="icon" href="assets/timur-logo-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/timur-logo-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/timur-logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=758f0c9e">
+<!-- GoatCounter analytics: privacy-friendly, no cookies.
+     Dashboard: https://timurletter.goatcounter.com
+     Skips localhost and file:// previews, so local testing isn't counted. -->
+<script data-goatcounter="https://timurletter.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/>
+  </symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24">
+    <path d="M3.5 20.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="5" y="11" width="3.6" height="6" rx=".6" fill="currentColor"/>
+    <rect x="10.2" y="6.5" width="3.6" height="10.5" rx=".6" fill="currentColor"/>
+    <rect x="15.4" y="9" width="3.6" height="8" rx=".6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M14 3.5V8h4.5M8.8 12.5h6.4M8.8 16h6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="12" cy="10.2" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Redi&nbsp;Sunarta</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="viz.html">Viz</a>
+      <a href="writing.html">Writing</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-head page-head--case">
+      <a class="back-link" href="work.html">&larr; Work</a>
+      <div class="case-meta">Allo Bank &middot; Lending economics &middot; 2024&ndash;2025</div>
+      <h1>Built the profit model for PayLater, from acquisition to credit loss</h1>
+      <p class="lede">&ldquo;Is this channel worth it?&rdquo; and &ldquo;when does this cohort break even?&rdquo; are the same question. I built one model that answers both.</p>
+    </div>
+
+    <article class="case-detail">
+      <div class="field">
+        <div class="field-label">Context</div>
+        <p>Management kept asking channel-by-channel questions: can we pay more per user, which acquisition channel pays, when does a cohort turn profitable. Each answer was being built separately, with different cost definitions, so the answers could not be compared.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">My role</div>
+        <p>Designed the cost structure, built the cohort and channel views, and used them in investor-relations and management reviews.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Method</div>
+        <p>Every number comes from one equation:</p>
+        <p><strong>Profit before tax = Revenue &minus; (Acquisition cost + Customer data + Cost of fund + Collection + Credit loss)</strong></p>
+        <ul class="prose-list">
+          <li><strong>Two views:</strong> by cohort (year of PayLater activation, followed over its life) and by acquisition channel (organic, partnership, digital marketing, messaging, telemarketing, offline sales).</li>
+          <li><strong>Acquisition cost per activated user</strong> includes KYC, OTP and credit checks for every applicant, so a channel with a low approval rate pays for many checks per customer it actually gains.</li>
+          <li><strong>Payback</strong> = months until cumulative profit turns positive, per channel cohort.</li>
+        </ul>
+        <!-- fig:lending-eq -->
+        <figure class="case-fig"><svg viewBox="0 0 640 262" role="img" aria-label="Revenue minus acquisition, data, cost of fund, collection and credit loss equals profit before tax"><title>Revenue minus acquisition, data, cost of fund, collection and credit loss equals profit before tax</title><line class="fg-ax" x1="30" y1="220" x2="620" y2="220"/><rect class="fg-base" x="40" y="30" width="62" height="190"/><text class="fg-t" x="71" y="238" text-anchor="middle">Revenue</text><line class="fg-mark" x1="102" y1="30" x2="122" y2="30"/><rect class="fg-soft" x="122" y="30" width="62" height="18"/><text class="fg-t" x="153" y="238" text-anchor="middle">Acquisition</text><line class="fg-mark" x1="184" y1="48" x2="204" y2="48"/><rect class="fg-soft" x="204" y="48" width="62" height="8"/><text class="fg-t" x="235" y="238" text-anchor="middle">Customer</text><text class="fg-t" x="235" y="252" text-anchor="middle">data</text><line class="fg-mark" x1="266" y1="56" x2="286" y2="56"/><rect class="fg-soft" x="286" y="56" width="62" height="6"/><text class="fg-t" x="317" y="238" text-anchor="middle">Cost</text><text class="fg-t" x="317" y="252" text-anchor="middle">of fund</text><line class="fg-mark" x1="348" y1="62" x2="368" y2="62"/><rect class="fg-soft" x="368" y="62" width="62" height="6"/><text class="fg-t" x="399" y="238" text-anchor="middle">Collection</text><line class="fg-mark" x1="430" y1="68" x2="450" y2="68"/><rect class="fg-dark" x="450" y="68" width="62" height="82"/><text class="fg-t" x="481" y="238" text-anchor="middle">Credit</text><text class="fg-t" x="481" y="252" text-anchor="middle">loss</text><line class="fg-mark" x1="512" y1="150" x2="532" y2="150"/><rect class="fg-main" x="532" y="150" width="62" height="70"/><text class="fg-t" x="563" y="238" text-anchor="middle">Profit</text><text class="fg-t" x="563" y="252" text-anchor="middle">before tax</text><text class="fg-tb" x="481" y="58" text-anchor="middle">the biggest cost</text></svg><figcaption>The profit equation used for every channel and cohort. Illustrative proportions; credit loss is the largest cost by a wide margin.</figcaption></figure>
+        <!-- /fig:lending-eq -->
+      </div>
+      <div class="field">
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li><strong>Credit loss is the biggest cost, by a wide margin.</strong> Many acquisition and ROI slides leave it out, which is how a channel looks profitable until it is added.</li>
+          <li><strong>Every cohort loses money in its activation year</strong> and earns it back from year two, because acquisition is paid upfront.</li>
+          <li><strong>Organic users</strong> were the most profitable channel. Acquisition cost per activation varied about <strong>3.7&times;</strong> between the cheapest and most expensive channels.</li>
+          <li><strong>Payback ranged from the activation month</strong> (organic) to the sixth month (offline sales).</li>
+          <li>After a pricing change, interest rates above roughly 7% brought the first missed payment earlier.</li>
+        </ul>
+        <!-- fig:lending-cohort -->
+        <figure class="case-fig"><svg viewBox="0 0 640 258" role="img" aria-label="A cohort's cumulative profit dips in its first year and turns positive from year two"><title>A cohort's cumulative profit dips in its first year and turns positive from year two</title><line class="fg-zero" x1="40" y1="120" x2="620" y2="120"/><text class="fg-t" x="44" y="112" text-anchor="start">break-even</text><path class="fg-mainl" d="M40 120 C 110 120, 140 205, 200 200 S 300 120, 360 96 S 520 50, 610 38"/><line class="fg-grid" x1="40" y1="30" x2="40" y2="212"/><text class="fg-t" x="44" y="250" text-anchor="start">Activation</text><line class="fg-grid" x1="200" y1="30" x2="200" y2="212"/><text class="fg-t" x="204" y="250" text-anchor="start">Year 1</text><line class="fg-grid" x1="360" y1="30" x2="360" y2="212"/><text class="fg-t" x="364" y="250" text-anchor="start">Year 2</text><line class="fg-grid" x1="520" y1="30" x2="520" y2="212"/><text class="fg-t" x="524" y="250" text-anchor="start">Year 3</text><text class="fg-tb" x="200" y="230" text-anchor="middle">loss: acquisition paid upfront</text><text class="fg-tb" x="440" y="34" text-anchor="middle">earned back from year two</text></svg><figcaption>Cumulative profit of a typical cohort. Shape only, no values: judge a cohort over its life, not its first year.</figcaption></figure>
+        <!-- /fig:lending-cohort -->
+      </div>
+      <div class="field">
+        <div class="field-label">Decision &amp; outcome</div>
+        <p>The model changed how channels were paid and judged. I recommended shifting the offline sales force from signing up new users to acquiring borrowers, with commission paid as a capped share of the credit limit: loan applications from that channel rose <strong>80%</strong>, and its profitability improved. Channels are now reviewed on lifetime profit rather than first-year cost. It became the standard structure the BI team uses for any lending question.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">What I&rsquo;d do differently</div>
+        <p>Fix the definitions in writing on day one &mdash; cost-of-fund rate, collection rate, which days-past-due cut-off counts as loss. The cohort and channel views used slightly different ones, and mixing them gives wrong comparisons.</p>
+      </div>
+    </article>
+
+    <section>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <a class="next-nav" href="work-td-pricing.html">
+      <span class="next-label">Next</span>
+      <span class="next-title">Measured how depositors respond to rates</span>
+      <span class="next-blurb">Working paper and pricing simulator for time deposits.</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Redi Sunarta</p>
+        <p class="small muted">Analytics for consumer tech.<br>Jakarta, Indonesia.</p>
+        <ul class="social">
+          <li><a href="mailto:redi.sunarta@gmail.com" aria-label="Email Redi Sunarta"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/redisunarta" rel="me noopener" aria-label="Redi Sunarta on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+          <li><a href="https://x.com/redi_sunarta" rel="me noopener" aria-label="Redi Sunarta on X"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+          <li><a href="https://github.com/redisunarta" rel="me noopener" aria-label="Redi Sunarta on GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+          <li><a href="https://public.tableau.com/app/profile/redi.sunarta" rel="me noopener" aria-label="Redi Sunarta on Tableau Public"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg></a></li>
+        </ul>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <p class="foot-col-h">Site</p>
+        <div class="foot-links">
+          <div>
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="viz.html">Viz</a>
+          </div>
+          <div>
+            <a href="writing.html">Writing</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Company-level figures from employers are not disclosed.</p>
+  </div>
+</footer>
+
+<script>
+/* Highlights the section currently being read in the outline.
+   Progressive enhancement: without this the outline is still a working list
+   of anchor links. Marks the last heading scrolled past, so the highlight
+   reflects the section you are inside rather than the next one coming up. */
+(function () {
+  var toc = document.querySelector('.toc');
+  if (!toc) return;
+  var links = [].slice.call(toc.querySelectorAll('a'));
+  var targets = links.map(function (a) {
+    return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  });
+  if (!targets.length || targets.indexOf(null) > -1) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var i = 0;
+    for (var n = 0; n < targets.length; n++) {
+      if (targets[n].getBoundingClientRect().top <= 120) i = n;
+    }
+    /* at the very bottom, always show the last section as current */
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      i = targets.length - 1;
+    }
+    links.forEach(function (a, n) {
+      if (n === i) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+
+    /* The outline is position:fixed, so near the bottom of a long page the
+       footer would slide underneath it. Once the footer comes up, push the
+       outline up by the overlap, keeping a 48px gap above the footer. */
+    var foot = document.querySelector('.site-foot');
+    if (foot) {
+      toc.style.transform = '';
+      var gap = 48;
+      var overlap = toc.getBoundingClientRect().bottom + gap - foot.getBoundingClientRect().top;
+      toc.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+</body>
+</html>

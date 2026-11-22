@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time-deposit rate sensitivity and pricing simulator — Redi Sunarta</title>
+<meta name="description" content="How Indonesian digital-bank depositors respond to rates: +25 bp raises placements 10.7% long run; large balances drive 98% of outflow on a cut.">
+<link rel="canonical" href="https://timurletter.com/work-td-pricing.html">
+
+<meta property="og:site_name" content="Redi Sunarta">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timurletter.com/work-td-pricing.html">
+<meta property="og:title" content="Measured how depositors respond to rates, and built a pricing simulator">
+<meta property="og:description" content="+25 bp raises new placements by 10.7% in the long run; large balances drive 98% of outflow on a cut.">
+<meta property="og:image" content="https://timurletter.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Measured how depositors respond to rates, and built a pricing simulator">
+<meta name="twitter:description" content="+25 bp raises new placements by 10.7% in the long run; large balances drive 98% of outflow on a cut.">
+<meta name="twitter:image" content="https://timurletter.com/assets/og.png">
+
+<link rel="icon" href="assets/timur-logo-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/timur-logo-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/timur-logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=758f0c9e">
+<!-- GoatCounter analytics: privacy-friendly, no cookies.
+     Dashboard: https://timurletter.goatcounter.com
+     Skips localhost and file:// previews, so local testing isn't counted. -->
+<script data-goatcounter="https://timurletter.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/>
+  </symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24">
+    <path d="M3.5 20.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="5" y="11" width="3.6" height="6" rx=".6" fill="currentColor"/>
+    <rect x="10.2" y="6.5" width="3.6" height="10.5" rx=".6" fill="currentColor"/>
+    <rect x="15.4" y="9" width="3.6" height="8" rx=".6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M14 3.5V8h4.5M8.8 12.5h6.4M8.8 16h6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="12" cy="10.2" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Redi&nbsp;Sunarta</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="viz.html">Viz</a>
+      <a href="writing.html">Writing</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-head page-head--case">
+      <a class="back-link" href="work.html">&larr; Work</a>
+      <div class="case-meta">Allo Bank &middot; Deposit pricing &middot; 2026</div>
+      <h1>Measured how depositors respond to rates, and built a pricing simulator</h1>
+      <p class="lede">Digital banks buy funding with high deposit rates. How much funding does an extra 25 basis points buy, and how much walks out after a cut?</p>
+    </div>
+
+    <article class="case-detail">
+      <div class="field">
+        <div class="field-label">Context</div>
+        <p>Indonesian digital banks pay time-deposit (TD) rates far above the large incumbent banks, and above the deposit-guarantee rate. Whether that works, and at what cost, depends on one number: how strongly depositors respond to the bank&rsquo;s own rate. Rate decisions were being made without it.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">My role</div>
+        <p>Sole author: rebuilt the data, ran the models, wrote it up as a working paper, and built the simulator that puts the estimates in front of the pricing committee.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Method</div>
+        <ul class="prose-list">
+          <li><strong>Data:</strong> the full TD transaction log from 2022 to 2026. The historical rate card was rebuilt from interest actually paid, then combined with the BI-Rate and a hand-collected history of competitor rates.</li>
+          <li><strong>Rate response:</strong> monthly models of new placements on the bank&rsquo;s rate index, short and long run.</li>
+          <li><strong>Who leaves on a cut:</strong> customer-level difference-in-differences around a flat rate cut, with a placebo date.</li>
+          <li><strong>New money or moved money:</strong> because every TD is funded from the bank&rsquo;s own savings account, inflow can be split into money new to the bank and money shifted between products.</li>
+        </ul>
+      </div>
+      <div class="field">
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li>A <strong>25 bp</strong> rise raises new placements by about <strong>5.8%</strong> in the same month and <strong>10.7%</strong> in the long run.</li>
+          <li>The bank&rsquo;s rates barely followed the policy rate &mdash; pass-through was close to zero.</li>
+          <li>Depositors react <strong>4&ndash;5&times;</strong> more to the gap between tenors than to the overall level; much of a single-tenor change is just switching between tenors.</li>
+          <li>On a flat cut, customers with balances of <strong>Rp100 million or more</strong> caused <strong>98%</strong> of the extra outflow. The placebo showed nothing.</li>
+          <li>TD inflow is mostly new money: each rupiah of net inflow came with about 0.91 rupiah of growth in total balances.</li>
+        </ul>
+        <!-- fig:td-response -->
+        <figure class="case-fig"><svg viewBox="0 0 640 250" role="img" aria-label="A 25 basis point rise raises new placements by 5.8 percent in the same month and 10.7 percent in the long run"><title>A 25 basis point rise raises new placements by 5.8 percent in the same month and 10.7 percent in the long run</title><line class="fg-ax" x1="120" y1="220" x2="540" y2="220"/><rect class="fg-soft2" x="180" y="133" width="110" height="87"/><rect class="fg-main" x="370" y="60" width="110" height="160"/><text class="fg-tb" x="235" y="123.0" text-anchor="middle">+5.8%</text><text class="fg-tb" x="425" y="49.5" text-anchor="middle">+10.7%</text><text class="fg-t" x="235" y="242" text-anchor="middle">Same month</text><text class="fg-t" x="425" y="242" text-anchor="middle">Long run</text><text class="fg-tb" x="330" y="30" text-anchor="middle">New time-deposit placements after a +25 bp rate rise</text></svg><figcaption>Estimated response of new placements to a 25 basis point rise in the bank&rsquo;s rate index.</figcaption></figure>
+        <!-- /fig:td-response -->
+      </div>
+      <div class="field">
+        <div class="field-label">What I built</div>
+        <p>A browser-based <strong>TD pricing simulator</strong>. Set a new rate per tenor (and optionally keep the old rate for large balances on a cut) and it shows net TD money over the first eight weeks, annual interest cost, cost of fund, the new tenor mix, and which customer sizes take money out. Every output is traced to a model in the paper, and changes beyond the range seen in the data are flagged.</p>
+        <!-- fig:td-sim -->
+        <figure class="case-fig"><svg viewBox="0 0 640 290" role="img" aria-label="The time-deposit pricing simulator interface"><title>The time-deposit pricing simulator interface</title><rect class="fg-panel" x="10" y="10" width="620" height="270" rx="8"/><text class="fg-tb" x="30" y="38" text-anchor="start">What if we change the TD rate?</text><text class="fg-tb" x="30" y="71" text-anchor="start">1M</text><rect class="fg-track" x="72" y="63" width="200" height="6" rx="3"/><circle class="fg-dot" cx="110" cy="66" r="8"/><text class="fg-tb" x="30" y="105" text-anchor="start">3M</text><rect class="fg-track" x="72" y="97" width="200" height="6" rx="3"/><circle class="fg-dot" cx="147" cy="100" r="8"/><text class="fg-tb" x="30" y="139" text-anchor="start">6M</text><rect class="fg-track" x="72" y="131" width="200" height="6" rx="3"/><circle class="fg-dot" cx="184" cy="134" r="8"/><text class="fg-tb" x="30" y="173" text-anchor="start">12M</text><rect class="fg-track" x="72" y="165" width="200" height="6" rx="3"/><circle class="fg-dot" cx="221" cy="168" r="8"/><text class="fg-tb" x="30" y="207" text-anchor="start">24M</text><rect class="fg-track" x="72" y="199" width="200" height="6" rx="3"/><circle class="fg-dot" cx="258" cy="202" r="8"/><rect class="fg-card" x="300" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="308" y="70" text-anchor="start">Net TD money</text><rect class="fg-blur" x="308" y="86" width="70" height="16" rx="3"/><rect class="fg-card" x="408" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="416" y="70" text-anchor="start">Interest cost</text><rect class="fg-blur" x="416" y="86" width="70" height="16" rx="3"/><rect class="fg-card" x="516" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="524" y="70" text-anchor="start">Cost of fund</text><rect class="fg-blur" x="524" y="86" width="70" height="16" rx="3"/><text class="fg-t" x="300" y="148" text-anchor="start">Where new money goes (tenor mix)</text><rect class="fg-main" x="300" y="158" width="90" height="26"/><rect class="fg-soft2" x="390" y="158" width="120" height="26"/><rect class="fg-base" x="510" y="158" width="100" height="26"/><text class="fg-t" x="300" y="210" text-anchor="start">Who takes money out on a cut</text><rect class="fg-main" x="300" y="220" width="300" height="14" rx="2"/><rect class="fg-base" x="600" y="220" width="10" height="14" rx="2"/><text class="fg-t" x="300" y="258" text-anchor="start">&ge; Rp100 mn balances</text></svg><figcaption>The simulator&rsquo;s interface: a rate per tenor in, funding, cost and tenor mix out. Figures removed.</figcaption></figure>
+        <!-- /fig:td-sim -->
+      </div>
+      <div class="field">
+        <div class="field-label">Limits of the evidence</div>
+        <p>Competitor reactions and money leaving the bank altogether are not modelled, and the estimates hold only within the rate moves the bank has actually made. It is a tool for discussion, not a forecast.</p>
+      </div>
+    </article>
+
+    <section>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <a class="next-nav" href="work.html">
+      <span class="next-label">Next</span>
+      <span class="next-title">All projects</span>
+      <span class="next-blurb">Back to the full list.</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Redi Sunarta</p>
+        <p class="small muted">Analytics for consumer tech.<br>Jakarta, Indonesia.</p>
+        <ul class="social">
+          <li><a href="mailto:redi.sunarta@gmail.com" aria-label="Email Redi Sunarta"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/redisunarta" rel="me noopener" aria-label="Redi Sunarta on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+          <li><a href="https://x.com/redi_sunarta" rel="me noopener" aria-label="Redi Sunarta on X"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+          <li><a href="https://github.com/redisunarta" rel="me noopener" aria-label="Redi Sunarta on GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+          <li><a href="https://public.tableau.com/app/profile/redi.sunarta" rel="me noopener" aria-label="Redi Sunarta on Tableau Public"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg></a></li>
+        </ul>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <p class="foot-col-h">Site</p>
+        <div class="foot-links">
+          <div>
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="viz.html">Viz</a>
+          </div>
+          <div>
+            <a href="writing.html">Writing</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Company-level figures from employers are not disclosed.</p>
+  </div>
+</footer>
+
+<script>
+/* Highlights the section currently being read in the outline.
+   Progressive enhancement: without this the outline is still a working list
+   of anchor links. Marks the last heading scrolled past, so the highlight
+   reflects the section you are inside rather than the next one coming up. */
+(function () {
+  var toc = document.querySelector('.toc');
+  if (!toc) return;
+  var links = [].slice.call(toc.querySelectorAll('a'));
+  var targets = links.map(function (a) {
+    return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  });
+  if (!targets.length || targets.indexOf(null) > -1) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var i = 0;
+    for (var n = 0; n < targets.length; n++) {
+      if (targets[n].getBoundingClientRect().top <= 120) i = n;
+    }
+    /* at the very bottom, always show the last section as current */
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      i = targets.length - 1;
+    }
+    links.forEach(function (a, n) {
+      if (n === i) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+
+    /* The outline is position:fixed, so near the bottom of a long page the
+       footer would slide underneath it. Once the footer comes up, push the
+       outline up by the overlap, keeping a 48px gap above the footer. */
+    var foot = document.querySelector('.site-foot');
+    if (foot) {
+      toc.style.transform = '';
+      var gap = 48;
+      var overlap = toc.getBoundingClientRect().bottom + gap - foot.getBoundingClientRect().top;
+      toc.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+</body>
+</html>

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=695355e0">
+<link rel="stylesheet" href="css/style.css?v=758f0c9e">
 <!-- GoatCounter analytics: privacy-friendly, no cookies.
      Dashboard: https://timurletter.goatcounter.com
      Skips localhost and file:// previews, so local testing isn't counted. -->
@@ -111,6 +111,9 @@
       <div class="field">
         <div class="field-label">Evidence</div>
         <p>The gap between each city and its synthetic twin did not justify the spend.</p>
+        <!-- fig:shipping -->
+        <figure class="case-fig"><svg viewBox="0 0 640 260" role="img" aria-label="The city tracks its synthetic twin closely before and after launch"><title>The city tracks its synthetic twin closely before and after launch</title><line class="fg-ax" x1="40" y1="220" x2="620" y2="220"/><line class="fg-mark" x1="330" y1="40" x2="330" y2="220"/><text class="fg-t" x="338" y="52" text-anchor="start">Program launch</text><polyline class="fg-basel" points="40,175.0 70,171.1 100,167.2 130,163.3 160,159.4 190,155.5 220,151.6 250,147.7 280,143.8 310,139.9 340,136.0 370,132.1 400,128.2 430,124.3 460,120.4 490,116.5 520,112.6 550,108.7 580,104.8 610,100.9"/><polyline class="fg-mainl" points="40,178.0 70,169.1 100,171.2 130,160.3 160,161.4 190,151.5 220,154.6 250,146.7 280,145.8 310,136.9 340,136.0 370,126.1 400,127.2 430,119.3 460,118.4 490,109.5 520,109.6 550,102.7 580,103.8 610,95.9"/><line class="fg-mainl" x1="48" y1="24" x2="78" y2="24"/><text class="fg-t" x="86" y="28" text-anchor="start">City (actual)</text><line class="fg-basel" x1="200" y1="24" x2="230" y2="24"/><text class="fg-t" x="238" y="28" text-anchor="start">Synthetic twin (no program)</text><text class="fg-tb" x="610" y="162" text-anchor="end">small gap = little extra volume</text></svg><figcaption>Each city against a weighted blend of cities that never had the program. Illustration of the method, not actual figures.</figcaption></figure>
+        <!-- /fig:shipping -->
       </div>
       <div class="field">
         <div class="field-label">The strongest objection</div>
@@ -118,12 +121,12 @@
       </div>
       <div class="field">
         <div class="field-label">Outcome</div>
-        <p>The program was terminated in both cities, freeing <strong>$XX million</strong> in annual subsidy.</p>
+        <p>The program was terminated in both cities, freeing <strong>$2 million</strong> a year in subsidy.</p>
       </div>
     </article>
 
     <section>
-      <p class="small muted">Commercial figures are masked as <strong>XX</strong>. Methods and relative changes are as they happened. &middot; <a href="work.html">All projects</a></p>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
     </section>
 
   </div>
@@ -167,7 +170,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Commercial figures from employer projects are masked.</p>
+    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Company-level figures from employers are not disclosed.</p>
   </div>
 </footer>
 
@@ -200,6 +203,17 @@
       if (n === i) { a.setAttribute('aria-current', 'true'); }
       else { a.removeAttribute('aria-current'); }
     });
+
+    /* The outline is position:fixed, so near the bottom of a long page the
+       footer would slide underneath it. Once the footer comes up, push the
+       outline up by the overlap, keeping a 48px gap above the footer. */
+    var foot = document.querySelector('.site-foot');
+    if (foot) {
+      toc.style.transform = '';
+      var gap = 48;
+      var overlap = toc.getBoundingClientRect().bottom + gap - foot.getBoundingClientRect().top;
+      toc.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+    }
   }
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }

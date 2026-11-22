@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRICH: a random-cashback program that pays for itself — Redi Sunarta</title>
+<meta name="description" content="Budget, reward tiers and impact measurement for QRICH, Allo Bank's random QRIS cashback: +11% daily transactions vs the pre-launch trend.">
+<link rel="canonical" href="https://timurletter.com/work-qrich.html">
+
+<meta property="og:site_name" content="Redi Sunarta">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timurletter.com/work-qrich.html">
+<meta property="og:title" content="Designed a random-cashback program that pays for itself">
+<meta property="og:description" content="Budget as a capped share of the revenue it creates; a 1% jackpot moved behaviour as much as a 10% one.">
+<meta property="og:image" content="https://timurletter.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Designed a random-cashback program that pays for itself">
+<meta name="twitter:description" content="Budget as a capped share of the revenue it creates; a 1% jackpot moved behaviour as much as a 10% one.">
+<meta name="twitter:image" content="https://timurletter.com/assets/og.png">
+
+<link rel="icon" href="assets/timur-logo-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/timur-logo-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/timur-logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=758f0c9e">
+<!-- GoatCounter analytics: privacy-friendly, no cookies.
+     Dashboard: https://timurletter.goatcounter.com
+     Skips localhost and file:// previews, so local testing isn't counted. -->
+<script data-goatcounter="https://timurletter.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M3 6.5l9 6.5 9-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/>
+  </symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24">
+    <path d="M3.5 20.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="5" y="11" width="3.6" height="6" rx=".6" fill="currentColor"/>
+    <rect x="10.2" y="6.5" width="3.6" height="10.5" rx=".6" fill="currentColor"/>
+    <rect x="15.4" y="9" width="3.6" height="8" rx=".6" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M14 3.5V8h4.5M8.8 12.5h6.4M8.8 16h6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M12 21.5s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="12" cy="10.2" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Redi&nbsp;Sunarta</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="viz.html">Viz</a>
+      <a href="writing.html">Writing</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-head page-head--case">
+      <a class="back-link" href="work.html">&larr; Work</a>
+      <div class="case-meta">Allo Bank &middot; Payments growth &middot; 2026</div>
+      <h1>Designed a random-cashback program that pays for itself</h1>
+      <p class="lede">QRICH gives a random cashback of up to 100% on every QRIS payment made with Allo Bank. The design question was how to make that promise feel real without spending more than the payments earn.</p>
+    </div>
+
+    <article class="case-detail">
+      <div class="field">
+        <div class="field-label">Context</div>
+        <p>QRIS is Indonesia&rsquo;s national QR payment standard. Allo Bank earns a small merchant discount rate (MDR) on each payment, so payment volume only becomes revenue at scale. The goal set for QRICH was <strong>+20% daily QRIS transactions</strong>.</p>
+        <p>The program is public: every eligible payment gets an instant cashback, randomly drawn, up to 100% of the payment.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">My role</div>
+        <p>BI owner from design to monitoring: the budget model, the reward tiers, the forecast and impact method, and the fortnightly read-out to the business team.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Method</div>
+        <p><strong>Budget from revenue, not the other way round.</strong> Forecast transactions &rarr; expected payment value &rarr; expected MDR revenue &rarr; cashback budget as a capped share of that revenue, with a hard ceiling. When Bank Indonesia cut MDR on small payments in October 2026, the budget was recalculated on the new rate the same month.</p>
+        <p><strong>45 reward tiers a month</strong>, split by payment size. One or two small, frequent tiers carry most of the budget; very large rewards (10&ndash;50%) have tiny odds and exist to make &ldquo;up to 100%&rdquo; credible. A per-user cap per tier limits repeat winners.</p>
+        <p><strong>Impact</strong> measured against a trendline of daily transactions fitted on the months before launch and extended forward.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li>Daily transactions running <strong>+11%</strong> above the pre-launch trend &mdash; short of the +20% target.</li>
+                  <li><strong>Jackpot test:</strong> users who won a large cashback paid <strong>+6&ndash;7%</strong> more often afterwards, while users who never won drifted down about 1%. The lift was almost the same for a 1% jackpot as for a 10% one.</li>
+          <li>Fewer users, more payments each: the gain came from frequency, not reach.</li>
+        </ul>
+        <!-- fig:qrich -->
+        <figure class="case-fig"><svg viewBox="0 0 640 260" role="img" aria-label="Daily QRIS transactions running 11 percent above the pre-launch trend"><title>Daily QRIS transactions running 11 percent above the pre-launch trend</title><line class="fg-ax" x1="40" y1="220" x2="620" y2="220"/><line class="fg-mark" x1="310" y1="30" x2="310" y2="220"/><text class="fg-t" x="318" y="44" text-anchor="start">QRICH launch</text><polyline class="fg-basel" points="40,165 610,113.7"/><polyline class="fg-dotl" points="310,140.7 610,62.7"/><polyline class="fg-mainl" points="40,163.0 70,165.3 100,157.6 130,159.9 160,152.2 190,154.5 220,146.8 250,149.1 280,141.4 310,143.7 310,142.7 340,133.2 370,131.6 400,122.0 430,120.5 460,111.0 490,109.4 520,99.9 550,98.3 580,88.8 610,87.2"/><text class="fg-t" x="612" y="139.7" text-anchor="end">trend without QRICH</text><text class="fg-t" x="612" y="54.699999999999996" text-anchor="end">+20% target</text><line class="fg-brace" x1="618" y1="85" x2="618" y2="114"/><text class="fg-tb" x="560" y="71.2" text-anchor="end">+11%</text></svg><figcaption>Daily transactions against the pre-launch trendline extended forward. The +11% uplift is the measured result; the line shapes are schematic and no volumes are shown.</figcaption></figure>
+        <!-- /fig:qrich -->
+      </div>
+      <div class="field">
+        <div class="field-label">Decision &amp; outcome</div>
+        <p>Because a 1% win moved behaviour as much as a 10% one, we raised the odds of 1% and 5% cashback by up to <strong>3&times;</strong> and moved budget away from rare large prizes. The program is live, with a decision on extending it set for the end of 2026. The next focus is awareness, which the data says is now the constraint.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Limits of the evidence</div>
+        <p>A pre-launch trendline is not a control group, and jackpot winners were already heavier users before launch. The jackpot comparison handles that partly by measuring each group against its own earlier behaviour, but it is not randomised.</p>
+      </div>
+    </article>
+
+    <section>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <a class="next-nav" href="work-lending.html">
+      <span class="next-label">Next</span>
+      <span class="next-title">Built the profit model for PayLater</span>
+      <span class="next-blurb">One equation for every channel and cohort, from acquisition to credit loss.</span>
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Redi Sunarta</p>
+        <p class="small muted">Analytics for consumer tech.<br>Jakarta, Indonesia.</p>
+        <ul class="social">
+          <li><a href="mailto:redi.sunarta@gmail.com" aria-label="Email Redi Sunarta"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/redisunarta" rel="me noopener" aria-label="Redi Sunarta on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+          <li><a href="https://x.com/redi_sunarta" rel="me noopener" aria-label="Redi Sunarta on X"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+          <li><a href="https://github.com/redisunarta" rel="me noopener" aria-label="Redi Sunarta on GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+          <li><a href="https://public.tableau.com/app/profile/redi.sunarta" rel="me noopener" aria-label="Redi Sunarta on Tableau Public"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg></a></li>
+        </ul>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <p class="foot-col-h">Site</p>
+        <div class="foot-links">
+          <div>
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="viz.html">Viz</a>
+          </div>
+          <div>
+            <a href="writing.html">Writing</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Company-level figures from employers are not disclosed.</p>
+  </div>
+</footer>
+
+<script>
+/* Highlights the section currently being read in the outline.
+   Progressive enhancement: without this the outline is still a working list
+   of anchor links. Marks the last heading scrolled past, so the highlight
+   reflects the section you are inside rather than the next one coming up. */
+(function () {
+  var toc = document.querySelector('.toc');
+  if (!toc) return;
+  var links = [].slice.call(toc.querySelectorAll('a'));
+  var targets = links.map(function (a) {
+    return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  });
+  if (!targets.length || targets.indexOf(null) > -1) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var i = 0;
+    for (var n = 0; n < targets.length; n++) {
+      if (targets[n].getBoundingClientRect().top <= 120) i = n;
+    }
+    /* at the very bottom, always show the last section as current */
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      i = targets.length - 1;
+    }
+    links.forEach(function (a, n) {
+      if (n === i) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+
+    /* The outline is position:fixed, so near the bottom of a long page the
+       footer would slide underneath it. Once the footer comes up, push the
+       outline up by the overlap, keeping a 48px gap above the footer. */
+    var foot = document.querySelector('.site-foot');
+    if (foot) {
+      toc.style.transform = '';
+      var gap = 48;
+      var overlap = toc.getBoundingClientRect().bottom + gap - foot.getBoundingClientRect().top;
+      toc.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+</body>
+</html>

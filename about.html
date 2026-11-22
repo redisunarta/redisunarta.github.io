@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=695355e0">
+<link rel="stylesheet" href="css/style.css?v=758f0c9e">
 <!-- GoatCounter analytics: privacy-friendly, no cookies.
      Dashboard: https://timurletter.goatcounter.com
      Skips localhost and file:// previews, so local testing isn't counted. -->
@@ -224,7 +224,7 @@
         </div>
       </nav>
     </div>
-    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Commercial figures from employer projects are masked.</p>
+    <p class="foot-legal small muted">&copy; 2026 Redi Sunarta. Company-level figures from employers are not disclosed.</p>
   </div>
 </footer>
 
@@ -257,6 +257,17 @@
       if (n === i) { a.setAttribute('aria-current', 'true'); }
       else { a.removeAttribute('aria-current'); }
     });
+
+    /* The outline is position:fixed, so near the bottom of a long page the
+       footer would slide underneath it. Once the footer comes up, push the
+       outline up by the overlap, keeping a 48px gap above the footer. */
+    var foot = document.querySelector('.site-foot');
+    if (foot) {
+      toc.style.transform = '';
+      var gap = 48;
+      var overlap = toc.getBoundingClientRect().bottom + gap - foot.getBoundingClientRect().top;
+      toc.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+    }
   }
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }

@@ -158,26 +158,11 @@ for c in sorted(used):
     if not re.search(r'\.' + re.escape(c) + r'(?=[\s,{:.\[])', css):
         warnings.append(f"class .{c} used in HTML but has no CSS rule")
 
-# the resume PDF must follow the same masking rule as the pages
-for pdf_path in glob.glob("resume/*.pdf"):
-    try:
-        import pdfplumber
-    except ImportError:
-        warnings.append(f"{pdf_path}: install pdfplumber to check masking "
-                        f"(pip3 install pdfplumber)")
-        break
-    try:
-        with pdfplumber.open(pdf_path) as pdf:
-            text = "\n".join((pg.extract_text() or "") for pg in pdf.pages)
-    except Exception as e:
-        warnings.append(f"{pdf_path}: could not read ({e})")
-        continue
-    found = re.findall(r'(?:Rp\s?\d[\d.,]*\s?(?:billion|million|bn|mn)'
-                       r'|\$\s?\d[\d.,]*\s?(?:billion|million|bn|mn))', text)
-    if found:
-        errors.append(f"{pdf_path}: contains UNMASKED figures {sorted(set(found))} "
-                      f"— the site masks these as XX. Publishing the raw PDF "
-                      f"undoes that decision.")
+# Disclosure rule (Nov 2026): project-level results (what a project saved or
+# changed) may be shown with real figures. Company-level performance that a
+# competitor could read (revenue, profit, profit mix, GMV, transaction or user
+# volumes, deposit/loan book, unit economics) must stay off the site. That is a
+# judgement call per sentence, so it is reviewed by hand, not checked here.
 
 # The OG card is a baked PNG, not rendered from the page, so editing the site
 # copy does NOT update it. It shipped once showing the old domain and the old

@@ -1,0 +1,59 @@
+  <div class="wrap">
+
+    <div class="page-head page-head--case">
+      <a class="back-link" href="work.html">&larr; Work</a>
+      <div class="case-meta">Allo Bank &middot; Lending economics &middot; 2024&ndash;2025</div>
+      <h1>Built the profit model for PayLater, from acquisition to credit loss</h1>
+      <p class="lede">&ldquo;Is this channel worth it?&rdquo; and &ldquo;when does this cohort break even?&rdquo; are the same question. I built one model that answers both.</p>
+    </div>
+
+    <article class="case-detail">
+      <div class="field">
+        <div class="field-label">Context</div>
+        <p>Management kept asking channel-by-channel questions: can we pay more per user, which acquisition channel pays, when does a cohort turn profitable. Each answer was being built separately, with different cost definitions, so the answers could not be compared.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">My role</div>
+        <p>Designed the cost structure, built the cohort and channel views, and used them in investor-relations and management reviews.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Method</div>
+        <p>Every number comes from one equation:</p>
+        <p><strong>Profit before tax = Revenue &minus; (Acquisition cost + Customer data + Cost of fund + Collection + Credit loss)</strong></p>
+        <ul class="prose-list">
+          <li><strong>Two views:</strong> by cohort (year of PayLater activation, followed over its life) and by acquisition channel (organic, partnership, digital marketing, messaging, telemarketing, offline sales).</li>
+          <li><strong>Acquisition cost per activated user</strong> includes KYC, OTP and credit checks for every applicant, so a channel with a low approval rate pays for many checks per customer it actually gains.</li>
+          <li><strong>Payback</strong> = months until cumulative profit turns positive, per channel cohort.</li>
+        </ul>
+        <!-- fig:lending-eq -->
+        <figure class="case-fig"><svg viewBox="0 0 640 262" role="img" aria-label="Revenue minus acquisition, data, cost of fund, collection and credit loss equals profit before tax"><title>Revenue minus acquisition, data, cost of fund, collection and credit loss equals profit before tax</title><line class="fg-ax" x1="30" y1="220" x2="620" y2="220"/><rect class="fg-base" x="40" y="30" width="62" height="190"/><text class="fg-t" x="71" y="238" text-anchor="middle">Revenue</text><line class="fg-mark" x1="102" y1="30" x2="122" y2="30"/><rect class="fg-soft" x="122" y="30" width="62" height="18"/><text class="fg-t" x="153" y="238" text-anchor="middle">Acquisition</text><line class="fg-mark" x1="184" y1="48" x2="204" y2="48"/><rect class="fg-soft" x="204" y="48" width="62" height="8"/><text class="fg-t" x="235" y="238" text-anchor="middle">Customer</text><text class="fg-t" x="235" y="252" text-anchor="middle">data</text><line class="fg-mark" x1="266" y1="56" x2="286" y2="56"/><rect class="fg-soft" x="286" y="56" width="62" height="6"/><text class="fg-t" x="317" y="238" text-anchor="middle">Cost</text><text class="fg-t" x="317" y="252" text-anchor="middle">of fund</text><line class="fg-mark" x1="348" y1="62" x2="368" y2="62"/><rect class="fg-soft" x="368" y="62" width="62" height="6"/><text class="fg-t" x="399" y="238" text-anchor="middle">Collection</text><line class="fg-mark" x1="430" y1="68" x2="450" y2="68"/><rect class="fg-dark" x="450" y="68" width="62" height="82"/><text class="fg-t" x="481" y="238" text-anchor="middle">Credit</text><text class="fg-t" x="481" y="252" text-anchor="middle">loss</text><line class="fg-mark" x1="512" y1="150" x2="532" y2="150"/><rect class="fg-main" x="532" y="150" width="62" height="70"/><text class="fg-t" x="563" y="238" text-anchor="middle">Profit</text><text class="fg-t" x="563" y="252" text-anchor="middle">before tax</text><text class="fg-tb" x="481" y="58" text-anchor="middle">the biggest cost</text></svg><figcaption>The profit equation used for every channel and cohort. Illustrative proportions; credit loss is the largest cost by a wide margin.</figcaption></figure>
+        <!-- /fig:lending-eq -->
+      </div>
+      <div class="field">
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li><strong>Credit loss is the biggest cost, by a wide margin.</strong> Many acquisition and ROI slides leave it out, which is how a channel looks profitable until it is added.</li>
+          <li><strong>Every cohort loses money in its activation year</strong> and earns it back from year two, because acquisition is paid upfront.</li>
+          <li><strong>Organic users</strong> were the most profitable channel. Acquisition cost per activation varied about <strong>3.7&times;</strong> between the cheapest and most expensive channels.</li>
+          <li><strong>Payback ranged from the activation month</strong> (organic) to the sixth month (offline sales).</li>
+          <li>After a pricing change, interest rates above roughly 7% brought the first missed payment earlier.</li>
+        </ul>
+        <!-- fig:lending-cohort -->
+        <figure class="case-fig"><svg viewBox="0 0 640 258" role="img" aria-label="A cohort's cumulative profit dips in its first year and turns positive from year two"><title>A cohort's cumulative profit dips in its first year and turns positive from year two</title><line class="fg-zero" x1="40" y1="120" x2="620" y2="120"/><text class="fg-t" x="44" y="112" text-anchor="start">break-even</text><path class="fg-mainl" d="M40 120 C 110 120, 140 205, 200 200 S 300 120, 360 96 S 520 50, 610 38"/><line class="fg-grid" x1="40" y1="30" x2="40" y2="212"/><text class="fg-t" x="44" y="250" text-anchor="start">Activation</text><line class="fg-grid" x1="200" y1="30" x2="200" y2="212"/><text class="fg-t" x="204" y="250" text-anchor="start">Year 1</text><line class="fg-grid" x1="360" y1="30" x2="360" y2="212"/><text class="fg-t" x="364" y="250" text-anchor="start">Year 2</text><line class="fg-grid" x1="520" y1="30" x2="520" y2="212"/><text class="fg-t" x="524" y="250" text-anchor="start">Year 3</text><text class="fg-tb" x="200" y="230" text-anchor="middle">loss: acquisition paid upfront</text><text class="fg-tb" x="440" y="34" text-anchor="middle">earned back from year two</text></svg><figcaption>Cumulative profit of a typical cohort. Shape only, no values: judge a cohort over its life, not its first year.</figcaption></figure>
+        <!-- /fig:lending-cohort -->
+      </div>
+      <div class="field">
+        <div class="field-label">Decision &amp; outcome</div>
+        <p>The model changed how channels were paid and judged. I recommended shifting the offline sales force from signing up new users to acquiring borrowers, with commission paid as a capped share of the credit limit: loan applications from that channel rose <strong>80%</strong>, and its profitability improved. Channels are now reviewed on lifetime profit rather than first-year cost. It became the standard structure the BI team uses for any lending question.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">What I&rsquo;d do differently</div>
+        <p>Fix the definitions in writing on day one &mdash; cost-of-fund rate, collection rate, which days-past-due cut-off counts as loss. The cohort and channel views used slightly different ones, and mixing them gives wrong comparisons.</p>
+      </div>
+    </article>
+
+    <section>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
+    </section>
+
+  </div>

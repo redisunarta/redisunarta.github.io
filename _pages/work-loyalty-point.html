@@ -2,42 +2,61 @@
 
     <div class="page-head page-head--case">
       <a class="back-link" href="work.html">&larr; Work</a>
-      <div class="case-meta">Allo Bank &middot; New user reward &middot; 2024&ndash;2025</div>
-      <h1>Sunset the loyalty point program</h1>
-      <p class="lede">Every major Indonesian fintech runs a points mechanism. Ours was not making customers loyal — it was paying the customers who were already staying.</p>
+      <div class="case-meta">Allo Bank &middot; Loyalty &amp; new-user rewards &middot; 2024&ndash;2026</div>
+      <h1>Sunset a loyalty point program that wasn&rsquo;t creating loyalty</h1>
+      <p class="lede">Every new user got loyalty points on sign-up. At its peak the program cost more than all our cashback campaigns combined. It wasn&rsquo;t keeping anyone.</p>
     </div>
 
     <article class="case-detail">
       <div class="field">
         <div class="field-label">Context</div>
-        <p>GoPay, OVO, ShopeePay, DANA — every major Indonesian fintech runs a points mechanism, and the shared assumption is that users who earn coins come back more often than users who don&rsquo;t. The assumption is rarely tested because the correlation is always there to confirm it.</p>
-        <p>In our ecosystem the assumption did not hold. Loyalty points were not making customers loyal. Most users churned once their points became redeemable — the reward marked the end of the relationship rather than extending it.</p>
+        <p>New users received group loyalty points they could spend at partner stores. The program was meant to pull customers into the wider ecosystem and keep them there. By the first half of 2024 it was the single largest line in the reward budget.</p>
+        <p>It also had strong internal support, so stopping it outright was never an option. The plan was to test it, then cut it in steps, bringing data to each step.</p>
       </div>
       <div class="field">
         <div class="field-label">My role</div>
-        <p>Built the case that the program was not causing what it was credited with, and carried the recommendation to sunset it.</p>
+        <p>Owned the analysis end to end: framed the question, ran the five checks below, and took each step of the cut to management.</p>
       </div>
       <div class="field">
         <div class="field-label">Method</div>
-        <p>Separate correlation from cause. Engaged users earn more points because they are engaged; the points then take credit for the engagement that produced them. What looks like loyalty attribution is selection bias holding a clipboard.</p>
-        <p>The test is whether earning points changes subsequent behaviour among users who were otherwise alike — not whether point-earners are more active than non-earners, which they will always be.</p>
+        <p>One thesis &mdash; points do not make users loyal &mdash; checked five ways:</p>
+        <ul class="prose-list">
+          <li><strong>How points were spent</strong> (Jan&ndash;Jun 2024 sign-ups).</li>
+          <li><strong>Who brought loan revenue</strong> &mdash; point spenders vs users who got no points.</li>
+          <li><strong>A controlled test</strong> &mdash; a larger point reward for new PayLater users, with a regression controlling for user profile.</li>
+          <li><strong>Retention</strong> &mdash; users who got points vs those who didn&rsquo;t.</li>
+          <li><strong>A survey</strong> of non-transacting and reinstalling users on which rewards they actually want.</li>
+        </ul>
       </div>
       <div class="field">
-        <div class="field-label">What made it hard</div>
-        <p>Every competitor runs one. &ldquo;Everyone does this&rdquo; is the hardest argument to answer with data, because it is not a claim about your users — it is a claim about risk.</p>
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li><strong>84%</strong> of users spent all their points on the same day, on small items. Only <strong>4&ndash;9%</strong> of them came back the next month, against <strong>24&ndash;28%</strong> of users who got no points.</li>
+          <li>Point spenders were <strong>60%</strong> of new users but <strong>4%</strong> of loan disbursement. Users with no points were 31% of new users and <strong>90%</strong> of disbursement.</li>
+          <li>The PayLater test showed <strong>no effect</strong> on the chance to borrow (odds ratio 1.07, p&nbsp;=&nbsp;0.12), and the users who did borrow took smaller loans. 98% never used the points.</li>
+          <li>Users said they wanted free admin fees, cashback and instant rewards. Points came last.</li>
+          <li>Because points converted to goods, organised groups farmed them. Suspected farming accounted for roughly <strong>40%</strong> of the point cost at one stage.</li>
+        </ul>
+        <!-- fig:points-cost -->
+        <figure class="case-fig"><svg viewBox="0 0 640 250" role="img" aria-label="Monthly loyalty point cost stepping down from about 4 billion rupiah to about 36 million"><title>Monthly loyalty point cost stepping down from about 4 billion rupiah to about 36 million</title><line class="fg-ax" x1="60" y1="220" x2="620" y2="220"/><path class="fg-mainl" d="M60 50 H190 V95 H227 V135 H279 V160 H364 V205 H614 V216 H610"/><text class="fg-t" x="60.0" y="242" text-anchor="middle">Jan 2024</text><text class="fg-t" x="262.5" y="242" text-anchor="middle">Jan 2025</text><text class="fg-t" x="465.0" y="242" text-anchor="middle">Jan 2026</text><text class="fg-t" x="600.0" y="242" text-anchor="middle">Sep 2026</text><text class="fg-tb" x="68" y="40" text-anchor="start">about Rp4 billion a month</text><circle class="fg-dot" cx="190" cy="95" r="9"/><text class="fg-tb fg-tw" x="189.9375" y="99" text-anchor="middle">1</text><circle class="fg-dot" cx="227" cy="135" r="9"/><text class="fg-tb fg-tw" x="227.0625" y="139" text-anchor="middle">2</text><circle class="fg-dot" cx="279" cy="160" r="9"/><text class="fg-tb fg-tw" x="279.375" y="164" text-anchor="middle">3</text><circle class="fg-dot" cx="364" cy="205" r="9"/><text class="fg-tb fg-tw" x="363.75" y="209" text-anchor="middle">4</text><text class="fg-tb" x="379.75" y="194" text-anchor="start">about Rp36 million a month</text><line class="fg-mark" x1="600" y1="150" x2="600" y2="212"/><text class="fg-t" x="600" y="142" text-anchor="end">stopped for new users</text><text class="fg-t" x="610" y="40" text-anchor="end">1 points only after a first transaction</text><text class="fg-t" x="610" y="58" text-anchor="end">2 points spendable in store only (QR)</text><text class="fg-t" x="610" y="76" text-anchor="end">3 PayLater point reward removed</text><text class="fg-t" x="610" y="94" text-anchor="end">4 stricter qualifying transaction</text></svg><figcaption>Monthly point cost at each rule change. Start and end values are actual; the steps in between are drawn to scale only roughly.</figcaption></figure>
+        <!-- /fig:points-cost -->
       </div>
       <div class="field">
-        <div class="field-label">Evidence</div>
-        <p>Churn concentrated at the point of redemption rather than falling after it.</p>
+        <div class="field-label">Decision &amp; outcome</div>
+        <p>Cut in steps over two years: points only after a first real transaction, then spend only by in-store dynamic QR (which stopped remote redemption), then a stricter qualifying transaction, and finally <strong>stopped for new users in September 2026</strong>, with the budget moved to new-user coupons. Monthly point cost fell from about <strong>Rp4 billion</strong> to about <strong>Rp36 million</strong>; closing the fraud loopholes alone saved about <strong>Rp14 billion a year</strong>.</p>
+        <p>Next-month return rates for new users rose from <strong>6&ndash;21%</strong> during the full-point months to <strong>41&ndash;61%</strong> after the cuts. Other things changed in the same period (KYC and PayLater rules), so that is a strong signal rather than a clean test.</p>
+        <!-- fig:points-return -->
+        <figure class="case-fig"><svg viewBox="0 0 640 250" role="img" aria-label="Share of new users who come back the next month rose from 6 to 21 percent to 41 to 61 percent"><title>Share of new users who come back the next month rose from 6 to 21 percent to 41 to 61 percent</title><line class="fg-ax" x1="90" y1="220" x2="580" y2="220"/><line class="fg-grid" x1="90" y1="220" x2="580" y2="220"/><text class="fg-t" x="80" y="224.0" text-anchor="end">0%</text><line class="fg-grid" x1="90" y1="169" x2="580" y2="169"/><text class="fg-t" x="80" y="172.57142857142856" text-anchor="end">20%</text><line class="fg-grid" x1="90" y1="117" x2="580" y2="117"/><text class="fg-t" x="80" y="121.14285714285714" text-anchor="end">40%</text><line class="fg-grid" x1="90" y1="66" x2="580" y2="66"/><text class="fg-t" x="80" y="69.71428571428572" text-anchor="end">60%</text><rect class="fg-base" x="170" y="166" width="110" height="39" rx="3"/><rect class="fg-main" x="390" y="63" width="110" height="51" rx="3"/><text class="fg-tb" x="225" y="156.0" text-anchor="middle">6&ndash;21%</text><text class="fg-tb" x="445" y="53.14285714285714" text-anchor="middle">41&ndash;61%</text><text class="fg-t" x="225" y="242" text-anchor="middle">Points for every new user (2024)</text><text class="fg-t" x="445" y="242" text-anchor="middle">After the cuts (2025&ndash;26)</text></svg><figcaption>Range of monthly next-month return rates for new users. KYC and PayLater rules also changed in this period, so this is a strong signal, not a clean test.</figcaption></figure>
+        <!-- /fig:points-return -->
       </div>
       <div class="field">
-        <div class="field-label">Outcome</div>
-        <p><strong>Rp XX billion per month</strong> in marketing cost removed, with performance maintained. The strongest evidence for the finding was the withdrawal itself: taking the program away did not move the metric it was supposed to protect.</p>
+        <div class="field-label">What I&rsquo;d do differently</div>
+        <p>Run the controlled test first. The PayLater experiment settled a two-year argument in one chart; it should have been the opening move, not the third.</p>
       </div>
     </article>
 
     <section>
-      <p class="small muted">Commercial figures are masked as <strong>XX</strong>. Methods and relative changes are as they happened. &middot; <a href="work.html">All projects</a></p>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
     </section>
 
   </div>

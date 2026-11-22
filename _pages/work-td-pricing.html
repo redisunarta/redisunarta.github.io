@@ -1,0 +1,58 @@
+  <div class="wrap">
+
+    <div class="page-head page-head--case">
+      <a class="back-link" href="work.html">&larr; Work</a>
+      <div class="case-meta">Allo Bank &middot; Deposit pricing &middot; 2026</div>
+      <h1>Measured how depositors respond to rates, and built a pricing simulator</h1>
+      <p class="lede">Digital banks buy funding with high deposit rates. How much funding does an extra 25 basis points buy, and how much walks out after a cut?</p>
+    </div>
+
+    <article class="case-detail">
+      <div class="field">
+        <div class="field-label">Context</div>
+        <p>Indonesian digital banks pay time-deposit (TD) rates far above the large incumbent banks, and above the deposit-guarantee rate. Whether that works, and at what cost, depends on one number: how strongly depositors respond to the bank&rsquo;s own rate. Rate decisions were being made without it.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">My role</div>
+        <p>Sole author: rebuilt the data, ran the models, wrote it up as a working paper, and built the simulator that puts the estimates in front of the pricing committee.</p>
+      </div>
+      <div class="field">
+        <div class="field-label">Method</div>
+        <ul class="prose-list">
+          <li><strong>Data:</strong> the full TD transaction log from 2022 to 2026. The historical rate card was rebuilt from interest actually paid, then combined with the BI-Rate and a hand-collected history of competitor rates.</li>
+          <li><strong>Rate response:</strong> monthly models of new placements on the bank&rsquo;s rate index, short and long run.</li>
+          <li><strong>Who leaves on a cut:</strong> customer-level difference-in-differences around a flat rate cut, with a placebo date.</li>
+          <li><strong>New money or moved money:</strong> because every TD is funded from the bank&rsquo;s own savings account, inflow can be split into money new to the bank and money shifted between products.</li>
+        </ul>
+      </div>
+      <div class="field">
+        <div class="field-label">What we found</div>
+        <ul class="prose-list">
+          <li>A <strong>25 bp</strong> rise raises new placements by about <strong>5.8%</strong> in the same month and <strong>10.7%</strong> in the long run.</li>
+          <li>The bank&rsquo;s rates barely followed the policy rate &mdash; pass-through was close to zero.</li>
+          <li>Depositors react <strong>4&ndash;5&times;</strong> more to the gap between tenors than to the overall level; much of a single-tenor change is just switching between tenors.</li>
+          <li>On a flat cut, customers with balances of <strong>Rp100 million or more</strong> caused <strong>98%</strong> of the extra outflow. The placebo showed nothing.</li>
+          <li>TD inflow is mostly new money: each rupiah of net inflow came with about 0.91 rupiah of growth in total balances.</li>
+        </ul>
+        <!-- fig:td-response -->
+        <figure class="case-fig"><svg viewBox="0 0 640 250" role="img" aria-label="A 25 basis point rise raises new placements by 5.8 percent in the same month and 10.7 percent in the long run"><title>A 25 basis point rise raises new placements by 5.8 percent in the same month and 10.7 percent in the long run</title><line class="fg-ax" x1="120" y1="220" x2="540" y2="220"/><rect class="fg-soft2" x="180" y="133" width="110" height="87"/><rect class="fg-main" x="370" y="60" width="110" height="160"/><text class="fg-tb" x="235" y="123.0" text-anchor="middle">+5.8%</text><text class="fg-tb" x="425" y="49.5" text-anchor="middle">+10.7%</text><text class="fg-t" x="235" y="242" text-anchor="middle">Same month</text><text class="fg-t" x="425" y="242" text-anchor="middle">Long run</text><text class="fg-tb" x="330" y="30" text-anchor="middle">New time-deposit placements after a +25 bp rate rise</text></svg><figcaption>Estimated response of new placements to a 25 basis point rise in the bank&rsquo;s rate index.</figcaption></figure>
+        <!-- /fig:td-response -->
+      </div>
+      <div class="field">
+        <div class="field-label">What I built</div>
+        <p>A browser-based <strong>TD pricing simulator</strong>. Set a new rate per tenor (and optionally keep the old rate for large balances on a cut) and it shows net TD money over the first eight weeks, annual interest cost, cost of fund, the new tenor mix, and which customer sizes take money out. Every output is traced to a model in the paper, and changes beyond the range seen in the data are flagged.</p>
+        <!-- fig:td-sim -->
+        <figure class="case-fig"><svg viewBox="0 0 640 290" role="img" aria-label="The time-deposit pricing simulator interface"><title>The time-deposit pricing simulator interface</title><rect class="fg-panel" x="10" y="10" width="620" height="270" rx="8"/><text class="fg-tb" x="30" y="38" text-anchor="start">What if we change the TD rate?</text><text class="fg-tb" x="30" y="71" text-anchor="start">1M</text><rect class="fg-track" x="72" y="63" width="200" height="6" rx="3"/><circle class="fg-dot" cx="110" cy="66" r="8"/><text class="fg-tb" x="30" y="105" text-anchor="start">3M</text><rect class="fg-track" x="72" y="97" width="200" height="6" rx="3"/><circle class="fg-dot" cx="147" cy="100" r="8"/><text class="fg-tb" x="30" y="139" text-anchor="start">6M</text><rect class="fg-track" x="72" y="131" width="200" height="6" rx="3"/><circle class="fg-dot" cx="184" cy="134" r="8"/><text class="fg-tb" x="30" y="173" text-anchor="start">12M</text><rect class="fg-track" x="72" y="165" width="200" height="6" rx="3"/><circle class="fg-dot" cx="221" cy="168" r="8"/><text class="fg-tb" x="30" y="207" text-anchor="start">24M</text><rect class="fg-track" x="72" y="199" width="200" height="6" rx="3"/><circle class="fg-dot" cx="258" cy="202" r="8"/><rect class="fg-card" x="300" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="308" y="70" text-anchor="start">Net TD money</text><rect class="fg-blur" x="308" y="86" width="70" height="16" rx="3"/><rect class="fg-card" x="408" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="416" y="70" text-anchor="start">Interest cost</text><rect class="fg-blur" x="416" y="86" width="70" height="16" rx="3"/><rect class="fg-card" x="516" y="50" width="100" height="70" rx="6"/><text class="fg-t" x="524" y="70" text-anchor="start">Cost of fund</text><rect class="fg-blur" x="524" y="86" width="70" height="16" rx="3"/><text class="fg-t" x="300" y="148" text-anchor="start">Where new money goes (tenor mix)</text><rect class="fg-main" x="300" y="158" width="90" height="26"/><rect class="fg-soft2" x="390" y="158" width="120" height="26"/><rect class="fg-base" x="510" y="158" width="100" height="26"/><text class="fg-t" x="300" y="210" text-anchor="start">Who takes money out on a cut</text><rect class="fg-main" x="300" y="220" width="300" height="14" rx="2"/><rect class="fg-base" x="600" y="220" width="10" height="14" rx="2"/><text class="fg-t" x="300" y="258" text-anchor="start">&ge; Rp100 mn balances</text></svg><figcaption>The simulator&rsquo;s interface: a rate per tenor in, funding, cost and tenor mix out. Figures removed.</figcaption></figure>
+        <!-- /fig:td-sim -->
+      </div>
+      <div class="field">
+        <div class="field-label">Limits of the evidence</div>
+        <p>Competitor reactions and money leaving the bank altogether are not modelled, and the estimates hold only within the rate moves the bank has actually made. It is a tool for discussion, not a forecast.</p>
+      </div>
+    </article>
+
+    <section>
+      <p class="small muted">Figures show what the project saved or changed. Company-level results (revenue, profit, volumes) are left out. &middot; <a href="work.html">All projects</a></p>
+    </section>
+
+  </div>
