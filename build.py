@@ -201,9 +201,9 @@ PAGES = {
     ),
     "viz.html": dict(
         canonical="viz.html",
-        nav="viz",
+        nav="work",   # Viz is reached from the Work page, so Work stays highlighted
         title="Data visualization — Redi Sunarta",
-        desc="Sixteen public Tableau dashboards and six Datawrapper charts by Redi "
+        desc="Sixteen public Tableau dashboards and three Datawrapper charts by Redi "
              "Sunarta — Indonesian poverty, income, labor, and markets.",
         og_title="Data visualization — Redi Sunarta",
         og_desc="Tableau dashboards and Datawrapper charts on Indonesian poverty, "
