@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="simple">
+<html lang="en" data-theme="night" class="simple">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9051e467">
+<link rel="stylesheet" href="css/style.css?v=7b97261d">
 <!-- GoatCounter analytics: privacy-friendly, no cookies.
      Dashboard: https://timurletter.goatcounter.com
      Skips localhost and file:// previews, so local testing isn't counted. -->
@@ -79,45 +79,32 @@
 </header>
 
 <main id="main">
-    <nav class="toc" aria-label="On this page">
-      <p class="toc-h">On this page</p>
-      <ul>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-      </ul>
-    </nav>
+  <div class="about-night">
+    <div class="wrap wrap--about">
 
-  <div class="wrap">
-
-    <div class="page-head page-head--bio">
-      <div class="bio-id">
-        <img class="avatar" src="assets/redi-440.jpg" width="112" height="112" alt="Redi Sunarta">
-        <div>
-          <h1>Redi Sunarta</h1>
-          <p class="bio-meta">Business Intelligence Manager
-            <span class="dot">&middot;</span>
-            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"></use></svg> Jakarta, Indonesia
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <section class="prose bio-prose">
-      <p>Three years at Tokopedia using causal inference to decide which promotions deserved to exist; since late 2023 at Allo Bank doing the same for a digital bank, and leading a team of six analysts. The analysis is rarely the bottleneck — asking a question with a decidable answer is. Outside work I write <a href="writing.html">Timur</a>.</p>
-
-      <ul class="social social--bio">
+      <aside class="about-side">
+        <img class="ab-photo" src="assets/redi-440.jpg" width="168" height="168" alt="Redi Sunarta">
+        <h1>Redi Sunarta</h1>
+        <p class="about-role">Business Intelligence Manager<br>
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-pin"></use></svg> Jakarta, Indonesia</p>
+  <ul class="social social--night">
         <li><a href="mailto:redi.sunarta@gmail.com" aria-label="Email Redi Sunarta"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
         <li><a href="https://www.linkedin.com/in/redisunarta" rel="me noopener" aria-label="Redi Sunarta on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
         <li><a href="https://x.com/redi_sunarta" rel="me noopener" aria-label="Redi Sunarta on X"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
         <li><a href="https://github.com/redisunarta" rel="me noopener" aria-label="Redi Sunarta on GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
         <li><a href="https://public.tableau.com/app/profile/redi.sunarta" rel="me noopener" aria-label="Redi Sunarta on Tableau Public"><svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg></a></li>
       </ul>
-    </section>
+        <a class="btn btn-night" href="resume/Redi-Sunarta-Resume.pdf">Resume (PDF) &darr;</a>
+      </aside>
+
+      <div class="about-main">
+        <section class="about-bio">
+          <p>Three years at Tokopedia using causal inference to decide which promotions deserved to exist; since late 2023 at Allo Bank doing the same for a digital bank, and leading a team of six analysts. The analysis is rarely the bottleneck — asking a question with a decidable answer is. Outside work I write <a href="writing.html">Timur</a>.</p>
+        </section>
 
     <section>
       <div class="sec-head">
-        <h2 id="experience">Experience</h2>
-        <a href="resume/Redi-Sunarta-Resume.pdf">Resume (PDF) &darr;</a>
+        <h2>Experience</h2>
       </div>
 
       <div class="cv">
@@ -155,11 +142,11 @@
         </div>
       </div>
 
-      <p class="small muted note">Four projects from these roles are written up on the <a href="work.html">work page</a>.</p>
+      <p class="small muted note">Seven projects from these roles are written up on the <a href="work.html">work page</a>.</p>
     </section>
 
     <section>
-      <h2 id="education">Education</h2>
+      <h2>Education</h2>
 
       <div class="cv">
         <div class="cv-row">
@@ -189,7 +176,9 @@
         </div>
       </div>
     </section>
+      </div>
 
+    </div>
   </div>
 
 </main>
@@ -259,6 +248,11 @@
     /* The outline is position:fixed, so near the bottom of a long page the
        footer would slide underneath it. Once the footer comes up, push the
        outline up by the overlap, keeping a 48px gap above the footer. */
+    /* On themed pages the outline sits over the dark top band; keep it
+       hidden until the band has scrolled away. */
+    var band = document.querySelector('.night-band');
+    if (band) toc.style.opacity = band.getBoundingClientRect().bottom > toc.getBoundingClientRect().top ? '0' : '';
+
     var foot = document.querySelector('.site-foot');
     if (foot) {
       toc.style.transform = '';

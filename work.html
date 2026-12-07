@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="simple">
+<html lang="en" data-theme="timeline" class="simple">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9051e467">
+<link rel="stylesheet" href="css/style.css?v=7b97261d">
 <!-- GoatCounter analytics: privacy-friendly, no cookies.
      Dashboard: https://timurletter.goatcounter.com
      Skips localhost and file:// previews, so local testing isn't counted. -->
@@ -79,20 +79,6 @@
 </header>
 
 <main id="main">
-    <nav class="toc" aria-label="On this page">
-      <p class="toc-h">On this page</p>
-      <ul>
-        <li><a href="#measured-what-an-ml-coupon-engine-actually-saved">ML coupon engine</a></li>
-        <li><a href="#killed-a-free-shipping-subsidy-in-two-cities">Free-shipping subsidy</a></li>
-        <li><a href="#found-out-who-a-sunday-discount-was-really-paying">Sunday discount</a></li>
-        <li><a href="#sunset-a-loyalty-point-program-that-wasnt-creating-loyalty">Loyalty points</a></li>
-        <li><a href="#designed-a-random-cashback-program-that-pays-for-itself">QRICH cashback</a></li>
-        <li><a href="#built-the-profit-model-for-paylater-from-acquisition-to-cred">Lending profitability</a></li>
-        <li><a href="#measured-how-depositors-respond-to-rates-and-built-a-pricing">Deposit pricing</a></li>
-        <li><a href="#public-dashboards-and-charts-on-indonesian-data">Data visualization</a></li>
-      </ul>
-    </nav>
-
   <div class="wrap">
 
     <div class="page-head">
@@ -100,65 +86,76 @@
       <p class="lede">Promotional and incentive economics, measured honestly. Figures show what each project saved or changed; company-level results are left out.</p>
     </div>
 
-    <div class="cards">
-
-      <a class="card" href="work-poml.html">
-        <div class="meta">01 &middot; Tokopedia &middot; ML measurement</div>
-        <h2 id="measured-what-an-ml-coupon-engine-actually-saved" data-toc="ML coupon engine">Measured what an ML coupon engine actually saved</h2>
-        <p>A targeting engine reported the conversion of the buyers it targeted. That is not the same as what it caused.</p>
-        <span class="card-out">Validated savings of $45 million a year</span>
-      </a>
-
-      <a class="card" href="work-free-shipping.html">
-        <div class="meta">02 &middot; Tokopedia &middot; Causal inference</div>
-        <h2 id="killed-a-free-shipping-subsidy-in-two-cities" data-toc="Free-shipping subsidy">Killed a free-shipping subsidy in two cities</h2>
-        <p>Synthetic control built a counterfactual Surabaya and Makassar. The subsidy was not buying the volume it was credited with.</p>
-        <span class="card-out">Program terminated, $2 million a year freed</span>
-      </a>
-
-      <a class="card" href="work-loyalty.html">
-        <div class="meta">03 &middot; Allo Bank &middot; Promo economics</div>
-        <h2 id="found-out-who-a-sunday-discount-was-really-paying" data-toc="Sunday discount">Found out who a Sunday discount was really paying</h2>
-        <p>4% of users took 58% of the subsidy, mostly on electronics bought for resale. Daily shoppers barely qualified.</p>
-        <span class="card-out">About Rp2 billion a month saved, retention held</span>
-      </a>
-
-      <a class="card" href="work-loyalty-point.html">
-        <div class="meta">04 &middot; Allo Bank &middot; Loyalty &amp; rewards</div>
-        <h2 id="sunset-a-loyalty-point-program-that-wasnt-creating-loyalty" data-toc="Loyalty points">Sunset a loyalty point program that wasn&rsquo;t creating loyalty</h2>
-        <p>Point spenders were 60% of new users but 4% of loan disbursement. A controlled test found no effect on borrowing.</p>
-        <span class="card-out">Rp14 billion a year saved; cost from Rp4 bn to Rp36 mn a month</span>
-      </a>
-
-      <a class="card" href="work-qrich.html">
-        <div class="meta">05 &middot; Allo Bank &middot; Payments growth</div>
-        <h2 id="designed-a-random-cashback-program-that-pays-for-itself" data-toc="QRICH cashback">Designed a random-cashback program that pays for itself</h2>
-        <p>Budget set as a capped share of the payment revenue it creates. A 1% jackpot moved behaviour as much as a 10% one.</p>
-        <span class="card-out">+11% daily QRIS transactions vs trend</span>
-      </a>
-
-      <a class="card" href="work-lending.html">
-        <div class="meta">06 &middot; Allo Bank &middot; Lending economics</div>
-        <h2 id="built-the-profit-model-for-paylater-from-acquisition-to-cred" data-toc="Lending profitability">Built the profit model for PayLater, from acquisition to credit loss</h2>
-        <p>One equation for every channel and cohort. Credit loss is the biggest cost, and every cohort loses money in year one.</p>
-        <span class="card-out">Offline-sales loan applications +80%</span>
-      </a>
-
-      <a class="card" href="work-td-pricing.html">
-        <div class="meta">07 &middot; Allo Bank &middot; Deposit pricing</div>
-        <h2 id="measured-how-depositors-respond-to-rates-and-built-a-pricing" data-toc="Deposit pricing">Measured how depositors respond to rates, and built a pricing simulator</h2>
-        <p>Working paper on four years of time-deposit data, turned into a what-if tool for the pricing committee.</p>
-        <span class="card-out">+25 bp &rarr; +10.7% placements, long run</span>
-      </a>
-
-      <a class="card" href="viz.html">
-        <div class="meta">08 &middot; Independent &middot; Data visualization</div>
-        <h2 id="public-dashboards-and-charts-on-indonesian-data" data-toc="Data visualization">Public dashboards and charts on Indonesian data</h2>
-        <p>Tableau dashboards on poverty, income, labour and markets, and the Datawrapper charts behind the Timur newsletter. Built on public data, outside work.</p>
-        <span class="card-out">16 Tableau dashboards &middot; 3 Datawrapper charts</span>
-      </a>
-
-    </div>
+    <ol class="tl">
+      <li class="tl-now"><svg class="tl-sun" viewBox="0 0 32 32" aria-hidden="true"><polygon class="tl-ray-g" points="15.8,12.0 14.4,1.1 17.6,1.1 16.2,12.0"/><polygon class="tl-ray" points="16.8,12.1 17.8,4.1 20.4,4.8 17.2,12.2"/><polygon class="tl-ray" points="17.8,12.4 22.0,2.3 24.9,3.9 18.2,12.6"/><polygon class="tl-ray" points="18.7,13.0 23.5,6.6 25.4,8.5 19.0,13.3"/><polygon class="tl-ray" points="19.4,13.8 28.1,7.1 29.7,10.0 19.6,14.2"/><polygon class="tl-ray" points="19.8,14.8 27.2,11.6 27.9,14.2 19.9,15.2"/><polygon class="tl-ray" points="20.0,15.8 30.9,14.4 30.9,17.6 20.0,16.2"/><polygon class="tl-ray" points="19.9,16.8 27.9,17.8 27.2,20.4 19.8,17.2"/><polygon class="tl-ray" points="19.6,17.8 29.7,22.0 28.1,24.9 19.4,18.2"/><polygon class="tl-ray" points="19.0,18.7 25.4,23.5 23.5,25.4 18.7,19.0"/><polygon class="tl-ray" points="18.2,19.4 24.9,28.1 22.0,29.7 17.8,19.6"/><polygon class="tl-ray" points="17.2,19.8 20.4,27.2 17.8,27.9 16.8,19.9"/><polygon class="tl-ray" points="16.2,20.0 17.6,30.9 14.4,30.9 15.8,20.0"/><polygon class="tl-ray" points="15.2,19.9 14.2,27.9 11.6,27.2 14.8,19.8"/><polygon class="tl-ray" points="14.2,19.6 10.0,29.7 7.1,28.1 13.8,19.4"/><polygon class="tl-ray" points="13.3,19.0 8.5,25.4 6.6,23.5 13.0,18.7"/><polygon class="tl-ray" points="12.6,18.2 3.9,24.9 2.3,22.0 12.4,17.8"/><polygon class="tl-ray" points="12.2,17.2 4.8,20.4 4.1,17.8 12.1,16.8"/><polygon class="tl-ray" points="12.0,16.2 1.1,17.6 1.1,14.4 12.0,15.8"/><polygon class="tl-ray" points="12.1,15.2 4.1,14.2 4.8,11.6 12.2,14.8"/><polygon class="tl-ray" points="12.4,14.2 2.3,10.0 3.9,7.1 12.6,13.8"/><polygon class="tl-ray" points="13.0,13.3 6.6,8.5 8.5,6.6 13.3,13.0"/><polygon class="tl-ray" points="13.8,12.6 7.1,3.9 10.0,2.3 14.2,12.4"/><polygon class="tl-ray" points="14.8,12.2 11.6,4.8 14.2,4.1 15.2,12.1"/></svg><span>Now</span></li>
+      <li class="tl-org"><span class="tl-org-name">Allo Bank</span> <span class="tl-org-when">Dec 2023 &ndash; present</span></li>
+      <li class="tl-item tl-item--latest">
+        <a class="tl-card" href="work-td-pricing.html">
+          <span class="tl-when">2026 &middot; Deposit pricing</span>
+          <h2 data-toc="Deposit pricing">Measured how depositors respond to rates, and built a pricing simulator</h2>
+          <p>Working paper on four years of time-deposit data, turned into a what-if tool for the pricing committee.</p>
+          <span class="card-out">+25 bp &rarr; +10.7% placements, long run</span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-qrich.html">
+          <span class="tl-when">2026 &middot; Payments growth</span>
+          <h2 data-toc="QRICH cashback">Designed a random-cashback program that pays for itself</h2>
+          <p>Budget set as a capped share of the payment revenue it creates. A 1% jackpot moved behaviour as much as a 10% one.</p>
+          <span class="card-out">+11% daily QRIS transactions vs trend</span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-loyalty.html">
+          <span class="tl-when">2024&ndash;2026 &middot; Promo economics</span>
+          <h2 data-toc="Sunday discount">Found out who a Sunday discount was really paying</h2>
+          <p>4% of users took 58% of the subsidy, mostly on electronics bought for resale. Daily shoppers barely qualified.</p>
+          <span class="card-out">About Rp2 billion a month saved, retention held</span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-loyalty-point.html">
+          <span class="tl-when">2024&ndash;2026 &middot; Loyalty &amp; rewards</span>
+          <h2 data-toc="Loyalty points">Sunset a loyalty point program that wasn&rsquo;t creating loyalty</h2>
+          <p>Point spenders were 60% of new users but 4% of loan disbursement. A controlled test found no effect on borrowing.</p>
+          <span class="card-out">Rp14 billion a year saved; cost from Rp4 bn to Rp36 mn a month</span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-lending.html">
+          <span class="tl-when">2024&ndash;2025 &middot; Lending economics</span>
+          <h2 data-toc="Lending profitability">Built the profit model for PayLater, from acquisition to credit loss</h2>
+          <p>One equation for every channel and cohort. Credit loss is the biggest cost, and every cohort loses money in year one.</p>
+          <span class="card-out">Offline-sales loan applications +80%</span>
+        </a>
+      </li>
+      <li class="tl-org"><span class="tl-org-name">Tokopedia</span> <span class="tl-org-when">May 2021 &ndash; Dec 2023</span></li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-free-shipping.html">
+          <span class="tl-when">2021&ndash;2023 &middot; Causal inference</span>
+          <h2 data-toc="Free-shipping subsidy">Killed a free-shipping subsidy in two cities</h2>
+          <p>Synthetic control built a counterfactual Surabaya and Makassar. The subsidy was not buying the volume it was credited with.</p>
+          <span class="card-out">Program terminated, $2 million a year freed</span>
+        </a>
+      </li>
+      <li class="tl-item">
+        <a class="tl-card" href="work-poml.html">
+          <span class="tl-when">2021&ndash;2023 &middot; ML measurement</span>
+          <h2 data-toc="ML coupon engine">Measured what an ML coupon engine actually saved</h2>
+          <p>A targeting engine reported the conversion of the buyers it targeted. That is not the same as what it caused.</p>
+          <span class="card-out">Validated savings of $45 million a year</span>
+        </a>
+      </li>
+      <li class="tl-org"><span class="tl-org-name">Outside work</span> <span class="tl-org-when">Ongoing</span></li>
+      <li class="tl-item">
+        <a class="tl-card" href="viz.html">
+          <span class="tl-when">2019&ndash;2026 &middot; Data visualization</span>
+          <h2 data-toc="Data visualization">Public dashboards and charts on Indonesian data</h2>
+          <p>Tableau dashboards on poverty, income, labour and markets, and the Datawrapper charts behind the Timur newsletter. Built on public data, outside work.</p>
+          <span class="card-out">16 Tableau dashboards &middot; 3 Datawrapper charts</span>
+        </a>
+      </li>
+    </ol>
 
     <section>
       <p class="small muted">Full history on the <a href="about.html">about page</a>.</p>
@@ -233,6 +230,11 @@
     /* The outline is position:fixed, so near the bottom of a long page the
        footer would slide underneath it. Once the footer comes up, push the
        outline up by the overlap, keeping a 48px gap above the footer. */
+    /* On themed pages the outline sits over the dark top band; keep it
+       hidden until the band has scrolled away. */
+    var band = document.querySelector('.night-band');
+    if (band) toc.style.opacity = band.getBoundingClientRect().bottom > toc.getBoundingClientRect().top ? '0' : '';
+
     var foot = document.querySelector('.site-foot');
     if (foot) {
       toc.style.transform = '';

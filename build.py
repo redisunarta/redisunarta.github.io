@@ -70,7 +70,8 @@ PAGES = {
         next=None,
     ),
     "work.html": dict(
-        toc=True,
+        theme="timeline",   # dark header + one vertical timeline (style.css)
+        toc=False,   # the timeline is the outline
         canonical="work.html",
         nav="work",
         title="Work — Redi Sunarta",
@@ -226,7 +227,8 @@ PAGES = {
         next=None,   # top-level page: no 'Next' block
     ),
     "about.html": dict(
-        toc=True,
+        theme="night",   # fully dark page with pinned side column
+        toc=False,   # side column replaces the outline
         canonical="about.html",
         nav="about",
         title="About — Redi Sunarta",
@@ -373,6 +375,9 @@ def build():
         # SIMPLER DESIGN block at the end of style.css). Detail pages keep lines.
         if "page-head--case" not in body:
             head = head.replace('<html lang="en">', '<html lang="en" class="simple">', 1)
+
+        if cfg.get("theme"):
+            head = head.replace('<html lang="en"', f'<html lang="en" data-theme="{cfg["theme"]}"', 1)
 
         foot = foot_t.replace("{{YEAR}}", str(YEAR))
         if cfg.get("footer") is False:

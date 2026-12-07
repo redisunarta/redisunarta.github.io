@@ -978,3 +978,185 @@ main:has(.toc) { padding-bottom: var(--s7); }
 /* sub-heads inside the Work page's "Data visualization" section */
 .sec-head--sub { margin: var(--s5) 0 var(--s3); }
 .sec-head--sub h3 { margin: 0; }
+
+
+/* ===========================================================================
+   TIMUR THEME — Work (data-theme="horizon") and About (data-theme="night")
+   Colours from the home page: night #0D1411, sky #F2F1EC, Timur green #22C985.
+   Green replaces blue as the accent on these pages; #0E7A52 is the darker
+   green used where it must be readable on light paper.
+   =========================================================================== */
+html[data-theme] { --accent: #0E7A52; --accent-ink: #0A5C3D; }
+html[data-theme] .site-head { background: #0D1411; border-bottom-color: #26332D; }
+html[data-theme] .brand { color: #F2F1EC; }
+html[data-theme] .nav a { color: #9AA59F; }
+html[data-theme] .nav a:hover, html[data-theme] .nav a[aria-current='page'] { color: #F2F1EC; }
+.toc { transition: opacity .2s ease; }
+
+/* Work: dark band with horizon timeline */
+.night-band { background: #0D1411; color: #F2F1EC; }
+.wrap--band { max-width: 880px; }
+.page-head--night { padding-bottom: var(--s4); }
+.page-head--night h1 { color: #F2F1EC; }
+.page-head--night .lede { color: #C9CFCB; max-width: 40em; }
+.horizon { display: block; width: 100%; height: auto; margin: 0 0 var(--s2); overflow: visible; }
+.hz-ray     { fill: #F2F1EC; opacity: .55; }
+.hz-ray--in { opacity: .35; }
+.hz-ray-g   { fill: #22C985; }
+.hz-ground  { fill: #0D1411; }
+.hz-line    { stroke: #22C985; stroke-width: 1.5; }
+.hz-tick    { stroke: #3A4842; }
+.hz-span    { stroke: #3A4842; stroke-width: 1; }
+.hz-year    { font: 400 12px var(--font); fill: #6E7B75; }
+.hz-org     { font: 600 12px var(--font); fill: #9AA59F; letter-spacing: .04em; }
+.hz-stem    { stroke: #3A4842; stroke-width: 1; }
+.hz-dot     { fill: #0D1411; stroke: #F2F1EC; stroke-width: 2; transition: fill .15s; }
+.hz-num     { font: 600 12px var(--font); fill: #C9CFCB; }
+.hz-pt:hover .hz-dot, .hz-pt:focus-visible .hz-dot { fill: #22C985; stroke: #22C985; }
+.hz-pt:hover .hz-num, .hz-pt:focus-visible .hz-num { fill: #22C985; }
+
+/* About: fully dark, pinned side column */
+html[data-theme="night"] body { background: #0D1411; color: #F2F1EC; }
+html[data-theme="night"] .site-foot { background: #0A100D; border-top-color: #26332D; }
+html[data-theme="night"] .site-foot .small, html[data-theme="night"] .foot-col-h { color: #9AA59F; }
+html[data-theme="night"] .foot-name, html[data-theme="night"] .foot-col a { color: #F2F1EC; }
+html[data-theme="night"] .site-foot .social a { color: #9AA59F; }
+html[data-theme="night"] .foot-legal { border-top-color: #26332D; }
+.about-night a { color: #22C985; }
+.wrap--about {
+  max-width: 1040px; display: grid; grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--s7); align-items: start; padding-top: var(--s6); padding-bottom: var(--s7);
+}
+.about-side {
+  position: sticky; top: var(--s5);
+  background: #121C17; border: 1px solid #1E2A24; border-radius: 8px;
+  padding: var(--s4); text-align: center;
+}
+.ab-ring { width: 168px; height: 168px; margin: 0 auto var(--s3); display: block; }
+.ab-ray     { fill: #F2F1EC; opacity: .7; }
+.ab-ray--in { opacity: .35; }
+.ab-ray-g   { fill: #22C985; }
+.about-side h1 { font-size: 26px; color: #F2F1EC; margin: 0 0 var(--s2); }
+.about-role { font-size: 15px; color: #9AA59F; margin: 0 auto var(--s3); line-height: 1.6; }
+ul.social--night { justify-content: center; margin: 0 0 var(--s4); }
+.social--night a { color: #22C985 !important; margin-left: 0; }
+.social--night a:hover { background: #1A2620; }
+.btn-night { border: 1px solid #22C985; color: #22C985 !important; width: 100%; }
+.btn-night:hover { background: #22C985; color: #0D1411 !important; }
+.about-main h2 { color: #F2F1EC; }
+.about-bio p { font-size: 18px; line-height: 1.65; color: #DADFDC; margin: 0; }
+html[data-theme="night"] .about-main section { padding: 0 0 var(--s6); }
+html[data-theme="night"] .about-main .sec-head a { color: #22C985; }
+html[data-theme="night"] .cv-when { color: #6E7B75; }
+html[data-theme="night"] .cv-role { color: #F2F1EC; }
+html[data-theme="night"] .cv-org,
+html[data-theme="night"] .cv-what p + p,
+html[data-theme="night"] .cv-what .cv-extra,
+html[data-theme="night"] .about-night .muted { color: #9AA59F; }
+html[data-theme="night"] .cv-tag { background: #16211C; color: #C9CFCB; border-color: transparent !important; }
+html[data-theme="night"] .cv-links a, html[data-theme="night"] .cv-what .cv-extra a { color: #22C985; text-decoration-color: #2E5E4A; }
+@media (max-width: 860px) {
+  .wrap--about { grid-template-columns: 1fr; gap: var(--s5); padding-top: var(--s5); }
+  .about-side { position: static; }
+  .ab-ring { width: 128px; height: 128px; }
+}
+.night-band .wrap--band { padding-bottom: var(--s4); }
+.hz-ray     { opacity: .8; }
+.hz-ray--in { opacity: .3; }
+
+/* --- Work (horizon) v2: one aligned column, breathing room, editorial list --- */
+html[data-theme="horizon"] .wrap--band { max-width: 720px; padding-bottom: var(--s5); }
+.page-head--night { padding-top: var(--s7); }
+.horizon { margin-top: var(--s3); }
+.hz-ray      { opacity: .85; }
+.hz-ray--in  { opacity: .3; }
+.hz-year     { font-size: 13px; }
+.hz-org      { font-size: 13px; }
+.hz-num      { font-size: 13px; }
+html[data-theme="horizon"] .cards { gap: 0; margin-top: var(--s5); }
+html[data-theme="horizon"] .card--row {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 var(--s3);
+  background: transparent !important; border: 0 !important; border-radius: 0;
+  border-top: 1px solid var(--rule) !important; padding: var(--s5) 0;
+}
+html[data-theme="horizon"] .card--row:first-child { border-top: 0 !important; padding-top: var(--s3); }
+html[data-theme="horizon"] .card--row:hover { background: transparent !important; }
+html[data-theme="horizon"] .card--row:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.card-n {
+  font: 700 30px/1 var(--font); letter-spacing: -.02em; color: #C9C8C2;
+  padding-top: 2px; font-variant-numeric: tabular-nums; transition: color .15s;
+}
+.card--row:hover .card-n, .card--row:focus-visible .card-n { color: #0E7A52; }
+.card-body .meta { margin-bottom: var(--s1); }
+@media (max-width: 640px) {
+  html[data-theme="horizon"] .card--row { grid-template-columns: 44px minmax(0, 1fr); }
+  .card-n { font-size: 22px; }
+}
+
+/* --- About: portrait as the sun's core --- */
+.ab-ring { width: 200px; height: 200px; }
+.ab-core { fill: none; stroke: #22C985; stroke-width: 2; }
+
+/* --- Work v3 (data-theme="timeline"): one page, one vertical timeline -------
+   Each project sits on the line with its period, title, explanation and
+   result beside its dot. The Timur sun marks "now" at the top. */
+.tl { list-style: none; margin: var(--s4) 0 0; padding: 0 0 0 40px; position: relative; }
+.tl::before {
+  content: ''; position: absolute; left: 13px; top: 20px; bottom: 8px;
+  width: 2px; background: #E3E3DF;
+}
+.tl li { position: relative; }
+.tl-now { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s5);
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #0E7A52; }
+.tl-sun { position: absolute; left: -42px; top: -6px; width: 32px; height: 32px; background: var(--paper); }
+.tl-ray   { fill: #0D1411; }
+.tl-ray-g { fill: #22C985; }
+.tl-org { margin: var(--s5) 0 var(--s4); }
+.tl-org:first-of-type, .tl-now + .tl-org { margin-top: 0; }
+.tl-org::before {
+  content: ''; position: absolute; left: -33px; top: 5px;
+  width: 12px; height: 12px; background: #0D1411; transform: rotate(45deg);
+}
+.tl-org-name { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.tl-org-when { font-size: 13px; color: var(--ink-muted); margin-left: var(--s2); }
+.tl-item { padding-bottom: var(--s5); }
+.tl-item::before {
+  content: ''; position: absolute; left: -32px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--paper); border: 2px solid #9A9A94; transition: background .15s, border-color .15s;
+}
+.tl-item--latest::before, .tl-item:hover::before { background: #22C985; border-color: #22C985; }
+.tl-card { display: block; text-decoration: none; color: var(--ink); }
+.tl-card:hover { color: var(--ink); }
+.tl-card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tl-when { display: block; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--ink-muted); margin-bottom: var(--s1); }
+.tl-card h2 { font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -.012em; margin: 0 0 var(--s2); }
+.tl-card p { font-size: 16px; color: var(--ink-muted); margin: 0; }
+.tl-card .card-out { margin-top: var(--s2); }
+
+/* --- About: side column without box --- */
+.about-side { background: none !important; border: 0 !important; padding: 0 !important; }
+/* resume button: outline only, no green fill */
+.btn-night:hover { background: transparent !important; color: #F2F1EC !important; border-color: #F2F1EC; }
+@media (max-width: 860px) { .ab-ring { width: 136px; height: 136px; } }
+
+/* About: thin divider between the side column and the content (desktop only) */
+@media (min-width: 861px) {
+  .about-main { border-left: 1px solid #26332D; padding-left: var(--s7); }
+  .wrap--about { gap: var(--s7); }
+}
+
+/* About: ray ring slightly smaller (was 200px desktop / 136px phone) */
+.ab-ring { width: 168px; height: 168px; }
+@media (max-width: 860px) { .ab-ring { width: 120px; height: 120px; } }
+
+/* About: portrait in the side column (replaces the ray ring) */
+.ab-photo {
+  display: block; width: 168px; height: 168px; margin: 0 auto var(--s3);
+  border-radius: 50%; object-fit: cover; border: 2px solid #26332D;
+}
+@media (max-width: 860px) { .ab-photo { width: 120px; height: 120px; } }
+
+/* About: smaller portrait (was 168px desktop / 120px phone) */
+.ab-photo { width: 128px; height: 128px; }
+@media (max-width: 860px) { .ab-photo { width: 96px; height: 96px; } }

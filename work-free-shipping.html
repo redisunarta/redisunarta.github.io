@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9051e467">
+<link rel="stylesheet" href="css/style.css?v=7b97261d">
 <!-- GoatCounter analytics: privacy-friendly, no cookies.
      Dashboard: https://timurletter.goatcounter.com
      Skips localhost and file:// previews, so local testing isn't counted. -->
@@ -205,6 +205,11 @@
     /* The outline is position:fixed, so near the bottom of a long page the
        footer would slide underneath it. Once the footer comes up, push the
        outline up by the overlap, keeping a 48px gap above the footer. */
+    /* On themed pages the outline sits over the dark top band; keep it
+       hidden until the band has scrolled away. */
+    var band = document.querySelector('.night-band');
+    if (band) toc.style.opacity = band.getBoundingClientRect().bottom > toc.getBoundingClientRect().top ? '0' : '';
+
     var foot = document.querySelector('.site-foot');
     if (foot) {
       toc.style.transform = '';
