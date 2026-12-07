@@ -322,6 +322,26 @@ def build():
     for slug, cfg in PAGES.items():
         body = read(f"_pages/{slug}").rstrip("\n")
 
+        # Standalone page: _pages/ holds a complete HTML document with its own
+        # design (currently the home page). Use it as-is; only swap its <title>
+        # for the site's meta block (description, canonical, social card, icons,
+        # analytics). No site stylesheet, header, footer or outline is added.
+        if body.lstrip().lower().startswith("<!doctype"):
+            meta = (read("_partials/meta.html")
+                    .replace("{{DOMAIN}}", DOMAIN)
+                    .replace("{{TITLE}}", cfg["title"])
+                    .replace("{{DESC}}", cfg["desc"])
+                    .replace("{{SLUG}}", cfg["canonical"])
+                    .replace("{{OGTYPE}}", cfg["og_type"])
+                    .replace("{{OGTITLE}}", cfg["og_title"])
+                    .replace("{{OGDESC}}", cfg["og_desc"])
+                    .replace("{{ROBOTS}}", cfg.get("robots", ""))
+                    .replace("{{EXTRAHEAD}}", cfg.get("extra_head", "").replace("__DOMAIN__", DOMAIN)))
+            out = re.sub(r"<title>.*?</title>", lambda m: meta.strip(), body, count=1, flags=re.S)
+            (ROOT / slug).write_text(out + "\n", encoding="utf-8")
+            built.append((slug, len(out)))
+            continue
+
         if cfg.get("toc"):
             body, toc_html = build_toc(body)
             body = toc_html + body

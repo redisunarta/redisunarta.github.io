@@ -1,55 +1,102 @@
-  <div class="wrap">
-    <div class="page-head page-head--home page-head--with-portrait">
-      <div class="page-head-grid">
-        <div>
-          <h1>Analytics for consumer tech companies</h1>
-          <p class="lede">I help consumer tech companies make promotional and incentive spend actually profitable.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="work.html">See my work</a>
-            <a class="btn btn-secondary" href="mailto:redi.sunarta@gmail.com">Contact me</a>
-          </div>
-        </div>
-        <img class="logo-mark" src="assets/timur-logo.png" width="200" height="200" alt="Timur newsletter logo">
-      </div>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redi Sunarta · Timur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;600;650;700&display=swap">
+<style>
+/* VOICE: plain, calm, an analyst's homepage.
+   IDEA: one screen, one sunrise. Night sky on top, the bottom edge as the horizon.
+   PICTURE: the live Timur sun rising under the headline, sized to the space left below the text.
+   COLOUR and TYPE: Night #0D1411, Paper #F2F1EC, Timur green; the light strip uses the site's Paper #FAFAF8. Inter.
+   LAYOUT: header and hero together fill exactly one screen; the sun sits on the bottom edge. */
+:root{--night:#0D1411;--sky:#F2F1EC;--soft:#C9CFCB;--dim:#9AA59F;--edge:#26332D;--green:#22C985;--ink:#1A1A1A;--muted:#5A5A5A;--rule:#E3E3DF;--paper:#FAFAF8;--deep:#0E7A52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--night);color:var(--sky);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1{margin:0;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--sky);color:var(--night);padding:8px 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- Rotating "latest from Timur" line. Each entry is a real link.
-       To change which issues show: edit the <a> rows below
-       (newest first). Works without JavaScript (shows the first one). -->
-  <div class="wrap latest-wrap">
-    <div class="latest" id="latest">
-      <span class="latest-h">Latest from Timur</span>
-      <div class="latest-rot">
-        <a class="latest-i is-on" href="https://www.linkedin.com/pulse/indonesias-tiktok-ban-strengthened-shopee-tokopedia-redi-sunarta-bvgec" rel="noopener"><span class="latest-n">Part 9</span> Indonesia&rsquo;s TikTok ban strengthened Shopee, not Tokopedia <span class="latest-arrow">&rarr;</span></a>
-        <a class="latest-i" href="https://www.linkedin.com/pulse/driver-supply-stayed-when-wages-were-cut-redi-sunarta-zchwc" rel="noopener"><span class="latest-n">Part 6</span> Driver supply stayed, when wages were cut <span class="latest-arrow">&rarr;</span></a>
-        <a class="latest-i" href="https://www.linkedin.com/pulse/when-cash-cow-dies-conglomerate-model-breaks-redi-sunarta-zl8lc" rel="noopener"><span class="latest-n">Part 7</span> When the cash cow dies, the conglomerate model breaks <span class="latest-arrow">&rarr;</span></a>
-        <a class="latest-i" href="https://www.linkedin.com/pulse/when-discount-stops-who-actually-leaves-why-redi-sunarta-igqqc" rel="noopener"><span class="latest-n">Part 2</span> When the discount stops, who actually leaves and why? <span class="latest-arrow">&rarr;</span></a>
-        <a class="latest-i" href="https://www.linkedin.com/pulse/after-burn-how-survivors-actually-make-money-now-redi-sunarta-ixkpc" rel="noopener"><span class="latest-n">Part 12</span> After the burn: how the survivors actually make money now <span class="latest-arrow">&rarr;</span></a>
-      </div>
-    </div>
-  </div>
+<style>
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,56px);border-bottom:1px solid var(--edge);position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;color:var(--sky);text-decoration:none}
+.brand canvas{width:26px;height:26px}
+.nav{display:flex;gap:24px;font-size:16px}
+.nav a{color:var(--dim);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.nav a:hover{color:var(--sky);text-decoration:underline 1px;text-underline-offset:4px}
+@media(max-width:480px){.nav{gap:16px;font-size:15px}}
+</style>
+<header class="head">
+<a class="brand" href="index.html"><canvas id="mini" width="52" height="52" aria-hidden="true"></canvas>Redi Sunarta</a>
+<nav class="nav" aria-label="Primary"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="about.html">About</a></nav>
+</header>
 
-  <script>
-  (function () {
-    var box = document.getElementById('latest');
-    if (!box) return;
-    var items = box.querySelectorAll('.latest-i');
-    if (items.length < 2) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var i = 0, paused = false;
-    box.addEventListener('mouseenter', function () { paused = true; });
-    box.addEventListener('mouseleave', function () { paused = false; });
-    box.addEventListener('focusin',  function () { paused = true; });
-    box.addEventListener('focusout', function () { paused = false; });
-    setInterval(function () {
-      if (paused || document.hidden) return;
-      items[i].classList.remove('is-on');
-      items[i].classList.add('is-off');
-      var prev = items[i];
-      setTimeout(function () { prev.classList.remove("is-off"); }, 350);
-      i = (i + 1) % items.length;
-      items[i].classList.add('is-on');
-    }, 2000);
-  })();
-  </script>
+<style>
+.hero{position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txt{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;gap:clamp(10px,2vh,18px);padding:clamp(28px,7vh,72px) 20px 0;max-width:760px;margin:0 auto}
+.txt h1{font-size:clamp(30px,min(4.4vw,6vh),48px);font-weight:700;max-width:18ch}
+.txt p{margin:0;font-size:clamp(17px,min(1.6vw,2.4vh),21px);line-height:1.5;color:var(--soft);max-width:30em}
+.cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 24px;border-radius:3px;font-size:16px;font-weight:550;text-decoration:none;border:1px solid transparent;transition:background-color .15s,border-color .15s}
+.p{background:var(--green);color:var(--night)}.p:hover{background:#4FD9A0}
+.s{color:var(--sky);border-color:#3A4842}.s:hover{border-color:var(--sky)}
+</style>
+<main id="main" class="hero">
+<canvas id="sun" role="img" aria-label="The Timur sun rising under the headline"></canvas>
+<div class="txt" id="txt">
+<h1>Analytics for consumer tech companies</h1>
+<p>I help consumer tech companies make promotional and incentive spend actually profitable.</p>
+<div class="cta"><a class="btn p" href="work.html">See my work</a><a class="btn s" href="mailto:redi.sunarta@gmail.com">Contact me</a></div>
+</div>
+</main>
+
+
+<script>
+{
+const TOP=-Math.PI/2,TAU=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>Math.max(0,Math.min(1,x)),prog=(t,s,d)=>clamp((t-s)/d);
+const outC=p=>1-(1-p)**3,inout=p=>p<.5?4*p**3:1-((-2*p+2)**3)/2,outE=p=>p>=1?1:1-2**(-10*p);
+
+function wedge(c,x,y,a,r0,r1,h0,h1){
+  c.moveTo(x+r0*Math.cos(a-h0),y+r0*Math.sin(a-h0));c.lineTo(x+r1*Math.cos(a-h1),y+r1*Math.sin(a-h1));
+  c.lineTo(x+r1*Math.cos(a+h1),y+r1*Math.sin(a+h1));c.lineTo(x+r0*Math.cos(a+h0),y+r0*Math.sin(a+h0));c.closePath();}
+
+// small-size mark for the header
+{const c=document.getElementById('mini').getContext('2d');
+ for(let i=0;i<32;i++){c.beginPath();wedge(c,26,26,TOP+TAU*i/32,52*.15,52*.48,Math.PI/32*.22,Math.PI/32*.62);c.fillStyle=i?'#F2F1EC':'#22C985';c.fill();}}
+
+// the sun: rises once, ring closes, first light shoots up, then a slow light scans the rays
+const cv=document.getElementById('sun'),c=cv.getContext('2d'),txt=document.getElementById('txt');
+let W=0,H=0,textBottom=0,t0=performance.now(),raf=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(d,0,0,d,0,0);
+  textBottom=txt.getBoundingClientRect().bottom-r.top;}
+function draw(t){
+  c.clearRect(0,0,W,H);
+  // size the sun to the space under the text: its visible top is 0.365 of its size above the bottom edge
+  const room=Math.max(120,H-textBottom-36),S=Math.max(220,Math.min(W*1.05,room/.365));
+  const rise=outC(prog(t,0,3.4)),y=H+S*.5-S*.385*rise,k=clamp((t-2.6)/1.6),w=TOP+Math.sin(t*TAU/9)*1.2;
+  const lit=a=>{const d=Math.abs(((a-w+Math.PI)%TAU+TAU)%TAU-Math.PI);return Math.exp(-((d/.3)**2))*k;};
+  for(let i=1;i<120;i++){const a=TOP+TAU*i/120;c.beginPath();wedge(c,W/2,y,a,S*.085,S*.34,Math.PI/120*.12,Math.PI/120*.62);c.fillStyle=`rgba(242,241,236,${.28+.72*lit(a)})`;c.fill();}
+  for(let j=1;j<60;j++){const a=TOP+TAU*j/60,l=lit(a);c.beginPath();wedge(c,W/2,y,a,S*(j%2?.31:.26),S*.47*(1+.05*l),Math.PI/60*.2,Math.PI/60*.55);c.fillStyle=`rgba(242,241,236,${Math.min(1,.33+.72*l)})`;c.fill();}
+  const rg=inout(prog(t,.8,1.8));if(rg>0){c.beginPath();c.arc(W/2,y,S*.485,TOP,TOP+TAU*rg);c.strokeStyle='rgba(242,241,236,.55)';c.lineWidth=Math.max(1,S*.006);c.stroke();}
+  const f=outE(prog(t,2.1,.8));if(f>0){const r0=S*.085;c.beginPath();wedge(c,W/2,y,TOP,r0,r0+(S*.47-r0)*f,Math.PI/90*.25,Math.PI/60*.7);c.fillStyle='#22C985';c.fill();}
+}
+function tick(now){draw(reduce?99:(now-t0)/1000);if(!reduce&&!document.hidden)raf=requestAnimationFrame(tick);}
+const ro=new ResizeObserver(()=>{size();draw(reduce?99:(performance.now()-t0)/1000);});ro.observe(cv);
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(tick);});
+raf=requestAnimationFrame(tick);
+
+}
+</script>
+</body>
+</html>

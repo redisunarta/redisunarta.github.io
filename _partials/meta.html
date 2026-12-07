@@ -1,0 +1,26 @@
+<!-- Meta for standalone pages (full HTML documents in _pages/, e.g. the home page).
+     Same tags as head.html minus the site stylesheet, header and nav. -->
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{DOMAIN}}/{{SLUG}}">
+{{ROBOTS}}
+<meta property="og:site_name" content="Redi Sunarta">
+<meta property="og:type" content="{{OGTYPE}}">
+<meta property="og:url" content="{{DOMAIN}}/{{SLUG}}">
+<meta property="og:title" content="{{OGTITLE}}">
+<meta property="og:description" content="{{OGDESC}}">
+<meta property="og:image" content="{{DOMAIN}}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OGTITLE}}">
+<meta name="twitter:description" content="{{OGDESC}}">
+<meta name="twitter:image" content="{{DOMAIN}}/assets/og.png">
+<link rel="icon" href="assets/timur-logo-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/timur-logo-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/timur-logo-180.png">
+{{EXTRAHEAD}}<!-- GoatCounter analytics: privacy-friendly, no cookies.
+     Dashboard: https://timurletter.goatcounter.com
+     Skips localhost and file:// previews, so local testing isn't counted. -->
+<script data-goatcounter="https://timurletter.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>

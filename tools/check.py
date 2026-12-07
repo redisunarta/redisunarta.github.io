@@ -154,6 +154,8 @@ used = set()
 for name in pages:
     for c in re.findall(r'class="([^"]+)"', open(name, encoding='utf-8').read()):
         used.update(c.split())
+for name in pages:   # standalone pages carry their own <style> blocks
+    css += "\n".join(re.findall(r"<style>(.*?)</style>", open(name, encoding='utf-8').read(), re.S))
 for c in sorted(used):
     if not re.search(r'\.' + re.escape(c) + r'(?=[\s,{:.\[])', css):
         warnings.append(f"class .{c} used in HTML but has no CSS rule")
